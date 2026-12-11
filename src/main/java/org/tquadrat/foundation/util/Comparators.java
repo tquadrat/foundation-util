@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2025 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -35,18 +35,18 @@ import org.tquadrat.foundation.util.internal.ListBasedComparator;
 import org.tquadrat.foundation.util.internal.StringBasedComparator;
 
 /**
- *  This class provides factory methods for a bunch of different
+ *  <p>{@summary This class provides factory methods for a bunch of different
  *  implementations of
- *  {@link Comparator}.
+ *  {@link Comparator}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Comparators.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Comparators.java 1307 2026-11-27 09:50:49Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: Comparators.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Comparators.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class Comparators
 {
@@ -70,8 +70,8 @@ public final class Comparators
      *  <p>This also requires that {@code getKey()} for the same argument must
      *  provide always the same key.</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Comparators.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Comparators.java 1307 2026-11-27 09:50:49Z tquadrat $
      *  @since 0.0.5
      *
      *  @param  <T> The type to order.
@@ -81,7 +81,7 @@ public final class Comparators
      *  @UMLGraph.link
      */
     @API( status = STABLE, since = "0.0.5" )
-    @ClassVersion( sourceVersion = "$Id: Comparators.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Comparators.java 1307 2026-11-27 09:50:49Z tquadrat $" )
     @FunctionalInterface
     public interface KeyProvider<T,K>
     {
@@ -89,7 +89,8 @@ public final class Comparators
         ====** Methods **======================================================
             \*---------*/
         /**
-         *  Returns the sort order key for the given instance.
+         *  <p>{@summary Returns the sort order key for the given
+         *  instance.}</p>
          *
          *  @param  instance    The instance; may be {@null}.
          *  @return The respective sort order key; will be {@null} if
@@ -103,7 +104,7 @@ public final class Comparators
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance allowed for this class.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private Comparators() { throw new PrivateConstructorForStaticClassCalledError( Comparators.class ); }
 
@@ -111,10 +112,11 @@ public final class Comparators
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns a comparator that compares Strings ignoring the case.<br>
-     *  <br>Internally this is
+     *  <p>{@summary Returns a comparator that compares Strings ignoring the
+     *  case.}</p>
+     *  <p>Internally this is
      *  {@link String#CASE_INSENSITIVE_ORDER},
-     *  with the limitations described there.
+     *  with the limitations described there.</p>
      *
      *  @return The comparator.
      */
@@ -122,12 +124,12 @@ public final class Comparators
     public static final Comparator<String> caseInsensitiveComparator() { return CASE_INSENSITIVE_ORDER; }
 
     /**
-     *  Returns a comparator that generates a sort key from the elements before
-     *  sorting them.<br>
-     *  <br>The implementation of this comparator generates the sort keys for
+     *  <p>{@summary Returns a comparator that generates a sort key from the
+     *  elements before sorting them.}</p>
+     *  <p>The implementation of this comparator generates the sort keys for
      *  each and every comparison. This is obviously not very efficient. A more
      *  efficient implementation is provided by
-     *  {@link #keyBasedComparator(KeyProvider, Comparator, boolean)}
+     *  {@link #keyBasedComparator(KeyProvider,Comparator,boolean)}</p>
      *
      *  @param  <T> The type to compare.
      *  @param  <K> The key type that is used to determine the order; this may
@@ -135,7 +137,7 @@ public final class Comparators
      *  @param  keyProvider The method that generates the sort key.
      *  @return The comparator.
      *
-     *  @note The key provider must return {@null} for a {@null}
+     *  @note The key provider must return {@null} for a {@null} argument
      *      value, as described for
      *      {@link KeyProvider#getKey(Object)}.
      *
@@ -152,10 +154,10 @@ public final class Comparators
     }   //  keyBasedComparator()
 
     /**
-     *  A comparator that generates a sort key from the elements before sorting
-     *  them.<br>
-     *  <br>As it is not very efficient to generate the sort keys for each and
-     *  every comparison, it is possible to cache them.
+     *  <p>{@summary A comparator that generates a sort key from the elements
+     *  before sorting them.}</p>
+     *  <p>As it is not very efficient to generate the sort keys for each and
+     *  every comparison, it is possible to cache them.</p>
      *
      *  @param  <T> The type to compare.
      *  @param  <K> The key type that is used to determine the order; this may
@@ -223,7 +225,7 @@ public final class Comparators
      *  <p>The implementation first determines the key for a given value, then
      *  it looks up that key in the key list to determine the sort order.
      *  Values whose keys are not in the key list are ordered based on the
-     *  natural sort order of the keys.
+     *  natural sort order of the keys.</p>
      *
      *  @param  <T> The type to compare.
      *  @param  <K> The key type that is used to determine the order; this may
@@ -252,7 +254,7 @@ public final class Comparators
      *  <p>The implementation first determines the key for a given value, then
      *  it looks up that key in the key list to determine the sort order.
      *  Values whose keys are not in the key list are ordered based on the
-     *  order of their keys that is implied by the given comparator.
+     *  order of their keys that is implied by the given comparator.</p>
      *
      *  @param  <T> The type to compare.
      *  @param  <K> The key type that is used to determine the order; this may
@@ -276,7 +278,7 @@ public final class Comparators
     }   //  ListBasedComparator()
 
     /**
-     *  A comparator for numeric values.
+     *  <p>{@summary A comparator for numeric values.}</p>
      *
      *  @param  <T> The type to compare.
      *  @return The comparator.
@@ -304,8 +306,8 @@ public final class Comparators
     }   //  numberComparator()
 
     /**
-     *  A comparator that compares arbitrary object types based on their String
-     *  representations.
+     *  <p>{@summary A comparator that compares arbitrary object types based on
+     *  their String representations.}</p>
      *
      *  @param  <T> The type to compare.
      *  @param  stringConverter The instance of
@@ -313,6 +315,9 @@ public final class Comparators
      *      that is used to get the String representation of the instances to
      *      compare.
      *  @return The comparator.
+     *
+     *  @see Object#toString()
+     *  @see StringConverter
      *
      *  @since 0.1.0
      */

@@ -35,7 +35,7 @@ import org.tquadrat.foundation.util.HexUtils;
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
  */
-@ClassVersion( sourceVersion = "$Id: TestConvertToHexDigit.java 1022 2022-03-03 23:03:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestConvertToHexDigit.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.hexutils.TestConvertToHexDigit" )
 public class TestConvertToHexDigit extends TestBaseClass
 {

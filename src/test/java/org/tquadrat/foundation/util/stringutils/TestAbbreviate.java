@@ -46,10 +46,10 @@ import org.tquadrat.foundation.util.StringUtils;
  *  {@link StringUtils}
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestAbbreviate.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: TestAbbreviate.java 1303 2026-11-24 01:38:28Z tquadrat $
  */
 @SuppressWarnings( "MisorderedAssertEqualsArguments" )
-@ClassVersion( sourceVersion = "$Id: TestAbbreviate.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestAbbreviate.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.stringutils.TestAbbreviate" )
 public class TestAbbreviate extends TestBaseClass
 {

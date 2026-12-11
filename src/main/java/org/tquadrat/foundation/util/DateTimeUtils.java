@@ -26,9 +26,25 @@ import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 
 import java.time.DateTimeException;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.OffsetTime;
+import java.time.Period;
+import java.time.Year;
+import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.time.chrono.HijrahDate;
+import java.time.chrono.JapaneseDate;
+import java.time.chrono.MinguoDate;
+import java.time.chrono.ThaiBuddhistDate;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.Temporal;
 import java.time.temporal.TemporalAccessor;
+import java.time.temporal.TemporalAmount;
 import java.time.zone.ZoneRulesException;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,20 +53,23 @@ import java.util.TimeZone;
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.annotation.UtilityClass;
+import org.tquadrat.foundation.exception.BlankArgumentException;
+import org.tquadrat.foundation.exception.EmptyArgumentException;
+import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;
 import org.tquadrat.foundation.lang.SoftLazy;
 
 /**
- *  Additional helpers for the work with date/time values.
+ *  <p>{@summary Additional helpers for the work with date/time values.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DateTimeUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: DateTimeUtils.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.3.0
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: DateTimeUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DateTimeUtils.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.3.0" )
 public final class DateTimeUtils
 {
@@ -58,7 +77,7 @@ public final class DateTimeUtils
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The alias map.
+     *  <p>{@summary The alias map.}</p>
      *
      *  @since 0.3.0
      *  @see #createZoneIdAliasMap()
@@ -67,7 +86,7 @@ public final class DateTimeUtils
     private static final SoftLazy<Map<String,String>> m_ZoneIdAliasMap;
 
     /**
-     *  The cached zone ids.
+     *  <p>{@summary The cached zone ids.}</p>
      */
     @SuppressWarnings( "StaticCollection" )
     private static final Map<String,ZoneId> m_ZoneIdCache = new HashMap<>();
@@ -82,7 +101,7 @@ public final class DateTimeUtils
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance allowed for this class!
+     *  <p>{@summary {@noInstance}}</p>
      */
     private DateTimeUtils() { throw new PrivateConstructorForStaticClassCalledError( DateTimeUtils.class ); }
 
@@ -90,12 +109,12 @@ public final class DateTimeUtils
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Creates the alias map for the old (deprecated) zone ids that are used
-     *  for the call to
-     *  {@link ZoneId#of(String, java.util.Map)}
+     *  <p>{@summary Creates the alias map for the old (deprecated) zone ids
+     *  that are used for the call to
+     *  {@link ZoneId#of(String, Map)}
      *  to retrieve a
      *  {@link ZoneId}
-     *  instance for the given zone id.
+     *  instance for the given zone id.}</p>
      *
      *  @return The alias map.
      *
@@ -127,6 +146,174 @@ public final class DateTimeUtils
      */
     @API( status = STABLE, since = "0.4.0" )
     public static final Map<String,String> getZoneIdAliasMap() { return m_ZoneIdAliasMap.get(); }
+
+    /**
+     *  <p>{@summary Obtains the
+     *  {@link Instant}
+     *  from the given
+     *  {@link Temporal}.}</p>
+     *
+     *  @param  t   The {@code Temporal} instance.
+     *  @return The related {@code Instant} instance.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    @SuppressWarnings( "OverlyComplexMethod" )
+    private static final Instant obtainInstant( final Temporal t )
+    {
+        @SuppressWarnings( "SwitchStatementWithTooManyBranches" )
+        final var retValue = switch( t )
+        {
+            case null -> throw new NullArgumentException( "t" );
+            case final LocalTime lt -> lt.atDate( LocalDate.now() ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final LocalDate ld -> ld.atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final LocalDateTime ldt -> ldt.toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final OffsetTime ot -> ot.atDate( LocalDate.now() ).toInstant();
+
+            case final Year y -> y.atDay( 1 ).atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final YearMonth ym -> ym.atDay( 1 ).atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+
+            case final HijrahDate hd -> hd.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final JapaneseDate jd -> jd.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final MinguoDate md -> md.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            case final ThaiBuddhistDate td -> td.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );
+            default -> Instant.from( t );
+        };
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  obtainInstant()
+
+    /**
+     *  <p>{@summary Checks whether a given value is within the time range
+     *  defined by the start time and the duration.}</p>
+     *
+     *  @param  <T> The type for {@code arg} and {@code limit}.
+     *  @param  arg The value to check.
+     *  @param  name    The parameter name for {@code arg}.
+     *  @param  start   The start time.
+     *  @param  duration    The duration.
+     *  @return {@code arg} if it is within the defined range.
+     *  @throws IllegalArgumentException    {@code arg} is not within the
+     *      defined range.
+     *  @throws NullArgumentException   {@code arg}, {@code name},
+     *      {@code start}, or {@code duration} is {@null}.
+     *  @throws EmptyArgumentException  {@code name} is the empty string.
+     *  @throws BlankArgumentException  {@code name} is bĺank.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static final <T extends Temporal> T requireInRangeArgument( final T arg, final String name, final T start, final TemporalAmount duration ) throws IllegalArgumentException
+    {
+        @SuppressWarnings( "unchecked" )
+        final var retValue = (T) requireInRangeArgument( arg, name, requireNonNullArgument( start, "start" ), start.plus( requireNonNullArgument( duration, "duration" ) ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  requireInRangeArgument()
+
+    /**
+     *  <p>{@summary Checks whether a given value is within the time range
+     *  defined by the start and the end time.}</p>
+     *
+     *  @param  <T> The type for {@code arg} and {@code limit}.
+     *  @param  arg The value to check.
+     *  @param  name    The parameter name for {@code arg}.
+     *  @param  start   The start time.
+     *  @param  end The end time.
+     *  @return {@code arg} if it is within the defined range.
+     *  @throws IllegalArgumentException    {@code arg} is not within the
+     *      defined range.
+     *  @throws NullArgumentException   {@code arg}, {@code name},
+     *      {@code start}, or {@code duration} is {@null}.
+     *  @throws EmptyArgumentException  {@code name} is the empty string.
+     *  @throws BlankArgumentException  {@code name} is bĺank.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static final <T extends Temporal> T requireInRangeArgument( final T arg, final String name, final T start, final T end ) throws IllegalArgumentException
+    {
+        requireNotBlankArgument( name, "name" );
+        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );
+        final var startInstant = obtainInstant( requireNonNullArgument( start, "start" ) );
+        final var endInstant = obtainInstant( requireNonNullArgument( end, "end" ) );
+        if( argInstant.isBefore( startInstant ) ) throw new IllegalArgumentException( """
+            The given value %1$s is before %2$s\
+            """.formatted( arg.toString(), start.toString() ) );
+        if( argInstant.isAfter( endInstant ) ) throw new IllegalArgumentException( """
+            The given value %1$s is after %2$s\
+            """.formatted( arg.toString(), start.toString() ) );
+
+        //---* Done *----------------------------------------------------------
+        return arg;
+    }   //  requireInRangeArgument()
+
+    /**
+     *  <p>{@summary Checks whether a given value is not after the given
+     *  limit.}</p>
+     *
+     *  @param  <T> The type for {@code arg} and {@code limit}.
+     *  @param  arg The value to check.
+     *  @param  name    The parameter name for {@code arg}.
+     *  @param  limit   The limit.
+     *  @return {@code arg} if it is not after {@code limit}.
+     *  @throws IllegalArgumentException    {@code arg} is after
+     *      {@code limit}.
+     *  @throws NullArgumentException   {@code arg}, {@code name}, or
+     *      {@code limit} is {@null}.
+     *  @throws EmptyArgumentException  {@code name} is the empty string.
+     *  @throws BlankArgumentException  {@code name} is bĺank.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static final <T extends Temporal> T requireNotAfterArgument( final T arg, final String name, final T limit ) throws IllegalArgumentException
+    {
+        requireNotBlankArgument( name, "name" );
+        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );
+        final var limitInstant = obtainInstant( requireNonNullArgument( limit, "limit" ) );
+        if( argInstant.isAfter( limitInstant ) ) throw new IllegalArgumentException( """
+            The given value %1$s is after %2$s\
+            """.formatted( arg.toString(), limit.toString() ) );
+
+        //---* Done *----------------------------------------------------------
+        return arg;
+    }   //  requireNotBeforeArgument()
+
+    /**
+     *  <p>{@summary Checks whether a given value is not before the given
+     *  limit.}</p>
+     *
+     *  @param  <T> The type for {@code arg} and {@code limit}.
+     *  @param  arg The value to check.
+     *  @param  name    The parameter name for {@code arg}.
+     *  @param  limit   The limit.
+     *  @return {@code arg} if it is not before {@code limit}.
+     *  @throws IllegalArgumentException    {@code arg} is before
+     *      {@code limit}.
+     *  @throws NullArgumentException   {@code arg}, {@code name}, or
+     *      {@code limit} is {@null}.
+     *  @throws EmptyArgumentException  {@code name} is the empty string.
+     *  @throws BlankArgumentException  {@code name} is bĺank.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static final <T extends Temporal> T requireNotBeforeArgument( final T arg, final String name, final T limit ) throws IllegalArgumentException
+    {
+        requireNotBlankArgument( name, "name" );
+        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );
+        final var limitInstant = obtainInstant( requireNonNullArgument( limit, "limit" ) );
+        if( argInstant.isBefore( limitInstant ) ) throw new IllegalArgumentException( """
+            The given value %1$s is before %2$s\
+            """.formatted( arg.toString(), limit.toString() ) );
+
+        //---* Done *----------------------------------------------------------
+        return arg;
+    }   //  requireNotBeforeArgument()
 
     /**
      *  <p>{@summary Replaces the given instance of
@@ -263,6 +450,29 @@ public final class DateTimeUtils
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  retrieveCachedZoneId()
+
+    /**
+     *  <p>{@summary Translates a
+     *  {@link Period}
+     *  instance to a
+     *  {@link Duration}
+     *  instance.}</p>
+     *
+     *  @param  period  The period to translate.
+     *  @return The resulting duration.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static final Duration translatePeriodToDuration( final Period period )
+    {
+        final var months = requireNonNullArgument( period, "period" ).toTotalMonths();
+        final var days = months * ChronoUnit.MONTHS.getDuration().getSeconds() / ChronoUnit.DAYS.getDuration().getSeconds() + (long) period.getDays();
+        final var retValue = Duration.ofDays( days );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  translatePeriodToDuration()
 }
 //  class DateTimeUtils
 

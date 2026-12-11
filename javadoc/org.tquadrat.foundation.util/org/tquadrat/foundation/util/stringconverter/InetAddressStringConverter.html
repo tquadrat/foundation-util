@@ -26,7 +26,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -101,39 +101,36 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: InetAddressStringConverter.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: InetAddressStringConverter.java 1306 2026-11-26 22:47:55Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.6")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-65">InetAddressStringConverter</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-60">InetAddressStringConverter</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&gt;</span></div>
-<div class="block">The implementation of
+<div class="block"><p>The implementation of
 <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link"><code>StringConverter</code></a>
 for
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link"><code>InetAddress</code></a>
-values.<br>
-<br>The method
+values.</p>
+<p>The method
 <a href="#fromString(java.lang.CharSequence)"><code>fromString(CharSequence)</code></a>
 will use
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html#getByName(java.lang.String)" title="class or interface in java.net" class="external-link"><code>InetAddress.getByName(String)</code></a>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html#ofLiteral(java.lang.String)" title="class or interface in java.net" class="external-link"><code>InetAddress.ofLiteral(String)</code></a>
 to create a <code>InetAddress</code> instance from the given value; this means,
 that when a host name is given as an argument &ndash; instead of an IP4 or
 IP6 address String &ndash; an
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a>
-is thrown when that host is unknown (cannot be resolved by DNS). But
-<code>fromString()</code> will not accept <code>null</code> or the empty String for
-<code>localhost</code>; for these values it will also throw an
-<code>IllegalArgumentException</code>.<br>
-<br>The method
+is thrown.</p>
+<p>The method
 <a href="#toString(java.net.InetAddress)"><code>toString(InetAddress)</code></a>
 uses
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html#getHostAddress()" title="class or interface in java.net" class="external-link"><code>InetAddress.getHostAddress()</code></a>
-to get the IP address as a String.</div>
+to get the IP address as a String.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: InetAddressStringConverter.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: InetAddressStringConverter.java 1306 2026-11-26 22:47:55Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.0.6</dd>
 <dt>See Also:</dt>
@@ -182,8 +179,7 @@ to get the IP address as a String.</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#MSG_InvalidAddress" class="member-name-link">MSG_InvalidAddress</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The error message about an invalid address or an unknown host name:
-"\'%1$s\' is invalid or unknown".</div>
+<div class="block">The error message about an invalid address: "\"%1$s\" is invalid".</div>
 </div>
 </div>
 <div class="inherited-list">
@@ -253,9 +249,8 @@ implementation.</div>
 <section class="detail" id="MSG_InvalidAddress">
 <h3>MSG_InvalidAddress</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-76">MSG_InvalidAddress</a></span></div>
-<div class="block">The error message about an invalid address or an unknown host name:
-"\'%1$s\' is invalid or unknown".</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-70">MSG_InvalidAddress</a></span></div>
+<div class="block"><p>The error message about an invalid address: "\"%1$s\" is invalid".</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -271,8 +266,8 @@ implementation.</div>
 <section class="detail" id="INSTANCE">
 <h3>INSTANCE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="InetAddressStringConverter.html" title="class in org.tquadrat.foundation.util.stringconverter">InetAddressStringConverter</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-92">INSTANCE</a></span></div>
-<div class="block">An instance of this class.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="InetAddressStringConverter.html" title="class in org.tquadrat.foundation.util.stringconverter">InetAddressStringConverter</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-89">INSTANCE</a></span></div>
+<div class="block"><p>An instance of this class.</p></div>
 </div>
 </section>
 </li>
@@ -288,8 +283,8 @@ implementation.</div>
 <section class="detail" id="&lt;init&gt;()">
 <h3>InetAddressStringConverter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-100">InetAddressStringConverter</a></span>()</div>
-<div class="block">Creates a new instance of <code>InetAddressStringConverter</code>.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-97">InetAddressStringConverter</a></span>()</div>
+<div class="block"><p>Creates a new instance of <code>InetAddressStringConverter</code>.</p></div>
 </div>
 </section>
 </li>
@@ -305,7 +300,7 @@ implementation.</div>
 <section class="detail" id="fromString(java.lang.CharSequence)">
 <h3>fromString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-108">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-105">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
                              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -320,7 +315,7 @@ implementation.</div>
 <section class="detail" id="provider()">
 <h3>provider</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="InetAddressStringConverter.html" title="class in org.tquadrat.foundation.util.stringconverter">InetAddressStringConverter</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-138">provider</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="InetAddressStringConverter.html" title="class in org.tquadrat.foundation.util.stringconverter">InetAddressStringConverter</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-128">provider</a></span>()</div>
 <div class="block">This method is used by the
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>
 to obtain the instance for this
@@ -337,7 +332,7 @@ implementation.</div>
 <section class="detail" id="toString(java.net.InetAddress)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-143">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&nbsp;source)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/InetAddressStringConverter.html#line-133">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&nbsp;source)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html#toString(T)" title="class or interface in org.tquadrat.foundation.lang" class="external-link">toString</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&gt;</code></dd>

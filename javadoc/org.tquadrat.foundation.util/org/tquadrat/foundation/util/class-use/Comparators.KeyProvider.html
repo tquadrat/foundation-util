@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -85,20 +85,16 @@ the implementations for the exported components.</div>
 <div class="col-first even-row-color"><code>static final &lt;T, K extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;K&gt;&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">Comparators.</span><code><a href="../Comparators.html#keyBasedComparator(org.tquadrat.foundation.util.Comparators.KeyProvider)" class="member-name-link">keyBasedComparator</a><wbr>(<a href="../Comparators.KeyProvider.html" title="interface in org.tquadrat.foundation.util">Comparators.KeyProvider</a>&lt;? super T, K&gt;&nbsp;keyProvider)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Returns a comparator that generates a sort key from the elements before
-sorting them.<br>
-<br>The implementation of this comparator generates the sort keys for
-each and every comparison.</div>
+<div class="block">Returns a comparator that generates a sort key from the
+elements before sorting them.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final &lt;T,<wbr>K&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Comparators.</span><code><a href="../Comparators.html#keyBasedComparator(org.tquadrat.foundation.util.Comparators.KeyProvider,java.util.Comparator,boolean)" class="member-name-link">keyBasedComparator</a><wbr>(<a href="../Comparators.KeyProvider.html" title="interface in org.tquadrat.foundation.util">Comparators.KeyProvider</a>&lt;T,<wbr>K&gt;&nbsp;keyProvider,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;K&gt;&nbsp;keyComparator,
  boolean&nbsp;cacheKeys)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">A comparator that generates a sort key from the elements before sorting
-them.<br>
-<br>As it is not very efficient to generate the sort keys for each and
-every comparison, it is possible to cache them.</div>
+<div class="block">A comparator that generates a sort key from the elements
+before sorting them.</div>
 </div>
 <div class="col-first even-row-color"><code>static final &lt;T,<wbr>K&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">Comparators.</span><code><a href="../Comparators.html#listBasedComparator(org.tquadrat.foundation.util.Comparators.KeyProvider,java.util.Comparator,K...)" class="member-name-link">listBasedComparator</a><wbr>(<a href="../Comparators.KeyProvider.html" title="interface in org.tquadrat.foundation.util">Comparators.KeyProvider</a>&lt;T,<wbr>K&gt;&nbsp;keyProvider,

@@ -26,7 +26,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -104,7 +104,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Hash.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Hash.java 1307 2026-11-27 09:50:49Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.1")
 </span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-49">Hash</a></span><span class="extends-implements">
@@ -114,10 +114,10 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 These hashes are often used as checksums to validate the integrity of files
 or messages.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Hash.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: Hash.java 1307 2026-11-27 09:50:49Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.1</dd>
 
@@ -168,73 +168,85 @@ or messages.</p></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(byte%5B%5D,java.security.MessageDigest)" class="member-name-link">create</a><wbr>(byte[]&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given byte array, using the given algorithm.</div>
+<div class="block">Creates the hash for the given byte array, using the given
+algorithm.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(byte%5B%5D,java.util.zip.Checksum)" class="member-name-link">create</a><wbr>(byte[]&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given byte array, using the given algorithm.</div>
+<div class="block">Creates the hash for the given byte array, using the given
+algorithm.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.io.File,java.security.MessageDigest)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block">Creates the hash for the given file, using the given
+algorithm.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.io.File,java.util.zip.Checksum)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block">Creates the hash for the given file, using the given
+algorithm.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.lang.CharSequence,java.nio.charset.Charset,java.security.MessageDigest)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;encoding,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block">Creates the hash for the given String, using the given
+algorithm.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.lang.CharSequence,java.nio.charset.Charset,java.util.zip.Checksum)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;encoding,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block">Creates the hash for the given String, using the given
+algorithm.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.lang.CharSequence,java.security.MessageDigest)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block">Creates the hash for the given String, using the given
+algorithm.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.lang.CharSequence,java.util.zip.Checksum)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block">Creates the hash for the given String, using the given
+algorithm.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.nio.file.Path,java.security.MessageDigest)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block">Creates the hash for the given file, using the given
+algorithm.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#create(java.nio.file.Path,java.util.zip.Checksum)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block">Creates the hash for the given file, using the given
+algorithm.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#from(byte%5B%5D)" class="member-name-link">from</a><wbr>(byte[]&nbsp;hashValue)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates an instance of <code>Hash</code> from the given byte array.</div>
+<div class="block">Creates an instance of <code>Hash</code> from the given byte
+array.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#from(java.lang.CharSequence)" class="member-name-link">from</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Creates an instance of <code>Hash</code> from the given String.</div>
+<div class="block">Creates an instance of <code>Hash</code> from the given
+String.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#number()" class="member-name-link">number</a>()</code></div>
@@ -244,17 +256,20 @@ or messages.</p></div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#validate(byte%5B%5D)" class="member-name-link">validate</a><wbr>(byte[]&nbsp;hashValue)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="block">Validates whether the given hash value matches with this
+hash instance.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#validate(long)" class="member-name-link">validate</a><wbr>(long&nbsp;hashValue)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="block">Validates whether the given hash value matches with this
+hash instance.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#validate(java.lang.CharSequence)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="block">Validates whether the given hash value matches with this
+hash instance.</div>
 </div>
 </div>
 </div>
@@ -275,7 +290,7 @@ or messages.</p></div>
 <h3>bytes</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-63">bytes</a></span>()</div>
-<div class="block">Returns the hash as an array of bytes.</div>
+<div class="block"><p>Returns the hash as an array of bytes.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The hash value.</dd>
@@ -288,7 +303,7 @@ or messages.</p></div>
 <h3>clone</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-70">clone</a></span>()</div>
-<div class="block">Creates and returns a copy of this object.</div>
+<div class="block"><p>Creates and returns a copy of this object.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The copy of this instance.</dd>
@@ -300,9 +315,10 @@ or messages.</p></div>
 <section class="detail" id="create(byte[],java.util.zip.Checksum)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-79">create</a></span><wbr><span class="parameters">(byte[]&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-80">create</a></span><wbr><span class="parameters">(byte[]&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given byte array, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given byte array, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -317,9 +333,10 @@ or messages.</p></div>
 <section class="detail" id="create(java.lang.CharSequence,java.util.zip.Checksum)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-91">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-93">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given String, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -334,10 +351,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.lang.CharSequence,java.nio.charset.Charset,java.util.zip.Checksum)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-104">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-107">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;encoding,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given String, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -353,10 +371,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.io.File,java.util.zip.Checksum)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-117">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-121">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given file, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -373,10 +392,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.nio.file.Path,java.util.zip.Checksum)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-130">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-135">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/zip/Checksum.html" title="class or interface in java.util.zip" class="external-link">Checksum</a>&nbsp;algorithm)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given file, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -393,9 +413,10 @@ or messages.</p></div>
 <section class="detail" id="create(byte[],java.security.MessageDigest)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-142">create</a></span><wbr><span class="parameters">(byte[]&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-148">create</a></span><wbr><span class="parameters">(byte[]&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given byte array, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given byte array, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -410,9 +431,10 @@ or messages.</p></div>
 <section class="detail" id="create(java.lang.CharSequence,java.security.MessageDigest)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-154">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-161">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given String, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -427,10 +449,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.lang.CharSequence,java.nio.charset.Charset,java.security.MessageDigest)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-167">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-175">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;encoding,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</span></div>
-<div class="block">Creates the hash for the given String, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given String, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -446,10 +469,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.io.File,java.security.MessageDigest)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-180">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-189">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given file, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -466,10 +490,11 @@ or messages.</p></div>
 <section class="detail" id="create(java.nio.file.Path,java.security.MessageDigest)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-193">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-203">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link">MessageDigest</a>&nbsp;algorithm)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Creates the hash for the given file, using the given algorithm.</div>
+<div class="block"><p>Creates the hash for the given file, using the given
+algorithm.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>data</code> - The input data.</dd>
@@ -486,8 +511,9 @@ or messages.</p></div>
 <section class="detail" id="from(byte[])">
 <h3>from</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-204">from</a></span><wbr><span class="parameters">(byte[]&nbsp;hashValue)</span></div>
-<div class="block">Creates an instance of <code>Hash</code> from the given byte array.</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-215">from</a></span><wbr><span class="parameters">(byte[]&nbsp;hashValue)</span></div>
+<div class="block"><p>Creates an instance of <code>Hash</code> from the given byte
+array.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hashValue</code> - The hash value.</dd>
@@ -501,8 +527,9 @@ or messages.</p></div>
 <section class="detail" id="from(java.lang.CharSequence)">
 <h3>from</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-212">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</span></div>
-<div class="block">Creates an instance of <code>Hash</code> from the given String.</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Hash.html" title="interface in org.tquadrat.foundation.util">Hash</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-224">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</span></div>
+<div class="block"><p>Creates an instance of <code>Hash</code> from the given
+String.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hashValue</code> - The hash value.</dd>
@@ -516,8 +543,8 @@ or messages.</p></div>
 <section class="detail" id="number()">
 <h3>number</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-219">number</a></span>()</div>
-<div class="block">Returns this hash as a number.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-231">number</a></span>()</div>
+<div class="block"><p>Returns this hash as a number.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The number.</dd>
@@ -529,8 +556,9 @@ or messages.</p></div>
 <section class="detail" id="validate(byte[])">
 <h3>validate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-228">validate</a></span><wbr><span class="parameters">(byte[]&nbsp;hashValue)</span></div>
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-241">validate</a></span><wbr><span class="parameters">(byte[]&nbsp;hashValue)</span></div>
+<div class="block"><p>Validates whether the given hash value matches with this
+hash instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hashValue</code> - The hash value to test.</dd>
@@ -545,8 +573,9 @@ or messages.</p></div>
 <section class="detail" id="validate(long)">
 <h3>validate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-237">validate</a></span><wbr><span class="parameters">(long&nbsp;hashValue)</span></div>
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-251">validate</a></span><wbr><span class="parameters">(long&nbsp;hashValue)</span></div>
+<div class="block"><p>Validates whether the given hash value matches with this
+hash instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hashValue</code> - The hash value to test.</dd>
@@ -561,8 +590,9 @@ or messages.</p></div>
 <section class="detail" id="validate(java.lang.CharSequence)">
 <h3>validate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-246">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</span></div>
-<div class="block">Validates whether the given hash value matches with this hash instance.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/Hash.html#line-261">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;hashValue)</span></div>
+<div class="block"><p>Validates whether the given hash value matches with this
+hash instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hashValue</code> - The hash value to test.</dd>

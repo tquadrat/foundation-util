@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -24,6 +24,7 @@ import static org.tquadrat.foundation.lang.Objects.isNull;
 import java.io.Serial;
 import java.util.Collection;
 import java.util.List;
+import java.util.ServiceLoader;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -49,21 +50,22 @@ import org.tquadrat.foundation.lang.StringConverter;
  *  as that is the best matching implementation of {@code CharSequence} for
  *  this purpose.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CharSequenceStringConverter.java 1060 2023-09-24 19:21:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: CharSequenceStringConverter.java 1321 2026-12-06 16:47:36Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: CharSequenceStringConverter.java 1060 2023-09-24 19:21:40Z tquadrat $" )
-@API( status = STABLE, since = "0.0.6" )
+@ClassVersion( sourceVersion = "$Id: CharSequenceStringConverter.java 1321 2026-12-06 16:47:36Z tquadrat $" )
+@API( status = STABLE, since = "0.1.0" )
 public final class CharSequenceStringConverter implements StringConverter<CharSequence>
 {
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -71,7 +73,7 @@ public final class CharSequenceStringConverter implements StringConverter<CharSe
     private static final long serialVersionUID = 1L;
 
     /**
-     *  An instance of this class.
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final CharSequenceStringConverter INSTANCE = new CharSequenceStringConverter();
 
@@ -79,7 +81,7 @@ public final class CharSequenceStringConverter implements StringConverter<CharSe
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code CharSequenceStringConverter}.
+     *  <p>{@summary {@constructor}}</p>
      */
     public CharSequenceStringConverter() {}
 
@@ -99,7 +101,7 @@ public final class CharSequenceStringConverter implements StringConverter<CharSe
     }   //  fromString()
 
     /**
-     *  Provides the subject class for this converter.
+     *  <p>{@summary Provides the subject class for this converter.}</p>
      *
      * @return The subject class.
      */
@@ -107,11 +109,11 @@ public final class CharSequenceStringConverter implements StringConverter<CharSe
     public final Collection<Class<CharSequence>> getSubjectClass() { return List.of( CharSequence.class ); }
 
     /**
-     *  This method is used by the
-     *  {@link java.util.ServiceLoader}
+     *  <p>{@summary This method is used by the
+     *  {@link ServiceLoader}
      *  to obtain the instance for this
      *  {@link StringConverter}
-     *  implementation.
+     *  implementation.}</p>
      *
      *  @return The instance for this {@code StringConverter} implementation.
      */

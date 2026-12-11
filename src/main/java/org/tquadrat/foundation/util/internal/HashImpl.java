@@ -41,16 +41,16 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
 import org.tquadrat.foundation.util.Hash;
 
 /**
- *  The implementation for the interface
- *  {@link Hash}.
+ *  <p>{@summary The implementation for the interface
+ *  {@link Hash}.}</p>
  *
- *  @version $Id: HashImpl.java 1297 2026-11-07 17:15:43Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: HashImpl.java 1307 2026-11-27 09:50:49Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.1
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: HashImpl.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: HashImpl.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.1" )
 @NotRecord
 public final class HashImpl implements Hash
@@ -59,7 +59,7 @@ public final class HashImpl implements Hash
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The hash value.
+     *  <p>{@summary The hash value.}</p>
      *
      *  @serial
      */
@@ -69,7 +69,7 @@ public final class HashImpl implements Hash
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class: {@value}.}</p>
      *
      *  @hidden
      */
@@ -119,7 +119,7 @@ public final class HashImpl implements Hash
     }   //  clone()
 
     /**
-     *  Creates the hash for the given byte array, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given byte array, using the given algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -137,7 +137,7 @@ public final class HashImpl implements Hash
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -164,7 +164,8 @@ public final class HashImpl implements Hash
     }   //  create()
 
     /**
-     *  Creates the hash for the given byte array, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given byte array, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -181,7 +182,8 @@ public final class HashImpl implements Hash
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -224,7 +226,8 @@ public final class HashImpl implements Hash
     }   //  equals()
 
     /**
-     *  Creates an instance of {@code Hash} from the given String.
+     *  <p>{@summary Creates an instance of {@code Hash} from the given
+     *  String.}</p>
      *
      *  @param  hashValue   The hash value.
      *  @return A new instance of {@code HashImpl}.

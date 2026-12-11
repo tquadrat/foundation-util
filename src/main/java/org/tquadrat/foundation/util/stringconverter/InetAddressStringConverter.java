@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,50 +19,45 @@
 package org.tquadrat.foundation.util.stringconverter;
 
 import static java.lang.String.format;
-import static java.net.InetAddress.getByName;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.nonNull;
 import static org.tquadrat.foundation.util.StringUtils.isEmpty;
 
 import java.io.Serial;
 import java.net.InetAddress;
-import java.net.UnknownHostException;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  The implementation of
+ *  <p>{@summary The implementation of
  *  {@link StringConverter}
  *  for
  *  {@link InetAddress}
- *  values.<br>
- *  <br>The method
+ *  values.}</p>
+ *  <p>The method
  *  {@link #fromString(CharSequence)}
  *  will use
- *  {@link InetAddress#getByName(String)}
+ *  {@link InetAddress#ofLiteral(String)}
  *  to create a {@code InetAddress} instance from the given value; this means,
  *  that when a host name is given as an argument &ndash; instead of an IP4 or
  *  IP6 address String &ndash; an
  *  {@link IllegalArgumentException}
- *  is thrown when that host is unknown (cannot be resolved by DNS). But
- *  {@code fromString()} will not accept {@null} or the empty String for
- *  {@code localhost}; for these values it will also throw an
- *  {@code IllegalArgumentException}.<br>
- *  <br>The method
+ *  is thrown.</p>
+ *  <p>The method
  *  {@link #toString(InetAddress)}
  *  uses
  *  {@link InetAddress#getHostAddress()}
- *  to get the IP address as a String.
+ *  to get the IP address as a String.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: InetAddressStringConverter.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: InetAddressStringConverter.java 1306 2026-11-26 22:47:55Z tquadrat $
  *  @since 0.0.6
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: InetAddressStringConverter.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: InetAddressStringConverter.java 1306 2026-11-26 22:47:55Z tquadrat $" )
 @API( status = STABLE, since = "0.0.6" )
 public final class InetAddressStringConverter implements StringConverter<InetAddress>
 {
@@ -70,16 +65,18 @@ public final class InetAddressStringConverter implements StringConverter<InetAdd
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The error message about an invalid address or an unknown host name:
-     *  {@value}.
+     *  <p>{@summary The error message about an invalid address: {@value}.}</p>
      */
-    public static final String MSG_InvalidAddress = "'%1$s' is invalid or unknown";
+    public static final String MSG_InvalidAddress = """
+        "%1$s" is invalid\
+        """;
 
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -87,7 +84,7 @@ public final class InetAddressStringConverter implements StringConverter<InetAdd
     private static final long serialVersionUID = 1L;
 
     /**
-     *  An instance of this class.
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final InetAddressStringConverter INSTANCE = new InetAddressStringConverter();
 
@@ -95,9 +92,9 @@ public final class InetAddressStringConverter implements StringConverter<InetAdd
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code InetAddressStringConverter}.
+     *  <p>{@summary {@constructor}}</p>
      */
-    public InetAddressStringConverter() {}
+    public InetAddressStringConverter() { /* Just exists */ }
 
         /*---------*\
     ====** Methods **==========================================================
@@ -112,14 +109,7 @@ public final class InetAddressStringConverter implements StringConverter<InetAdd
         if( nonNull( source ) )
         {
             if( isEmpty( source ) ) throw new IllegalArgumentException( format( MSG_InvalidAddress, source ) );
-            try
-            {
-                retValue = getByName( source.toString() );
-            }
-            catch( final UnknownHostException e )
-            {
-                throw new IllegalArgumentException( format( MSG_InvalidAddress, source ), e );
-            }
+            retValue = InetAddress.ofLiteral( source.toString() );
         }
 
         //---* Done *----------------------------------------------------------

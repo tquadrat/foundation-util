@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2022 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -53,13 +53,13 @@ import org.tquadrat.foundation.lang.StringConverter;
  *  @see java.util.Base64#getEncoder()
  *  @see java.util.Base64#getDecoder()
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: BASE64StringConverter.java 1032 2022-04-10 17:27:44Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: BASE64StringConverter.java 1307 2026-11-27 09:50:49Z tquadrat $
  *  @since 0.0.6
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: BASE64StringConverter.java 1032 2022-04-10 17:27:44Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: BASE64StringConverter.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = STABLE, since = "0.0.6" )
 public final class BASE64StringConverter implements StringConverter<String>
 {
@@ -67,12 +67,13 @@ public final class BASE64StringConverter implements StringConverter<String>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  An instance of this class.
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final BASE64StringConverter INSTANCE = new BASE64StringConverter();
 
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -83,7 +84,8 @@ public final class BASE64StringConverter implements StringConverter<String>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code BASE64StringConverter}.
+     *  <p>{@summary Creates a new instance of
+     *  {@code BASE64StringConverter}.}</p>
      */
     public BASE64StringConverter() {}
 

@@ -78,13 +78,13 @@ import org.tquadrat.foundation.lang.Lazy;
  *  methods.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SystemUtils.java 1260 2026-08-17 15:26:45Z tquadrat $
+ *  @version $Id: SystemUtils.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"ClassWithTooManyMethods", "OverlyComplexClass"} )
-@ClassVersion( sourceVersion = "$Id: SystemUtils.java 1260 2026-08-17 15:26:45Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SystemUtils.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 @UtilityClass
 public final class SystemUtils
@@ -98,14 +98,14 @@ public final class SystemUtils
      *  UNIX/Linux and macOS/OS-X.</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: SystemUtils.java 1260 2026-08-17 15:26:45Z tquadrat $
+     *  @version $Id: SystemUtils.java 1303 2026-11-24 01:38:28Z tquadrat $
      *  @since 0.0.6
      *
      *  @UMLGraph.link
      *
      *  @see SystemUtils#determineOperatingSystem()
      */
-    @ClassVersion( sourceVersion = "$Id: SystemUtils.java 1260 2026-08-17 15:26:45Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: SystemUtils.java 1303 2026-11-24 01:38:28Z tquadrat $" )
     @API( status = STABLE, since = "0.0.6" )
     public static enum OperatingSystem
     {

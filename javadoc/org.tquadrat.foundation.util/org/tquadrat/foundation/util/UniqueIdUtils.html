@@ -15,7 +15,6 @@
 <meta name="keywords" content="m_ClockSeq">
 <meta name="keywords" content="m_LastClockSeqRequest">
 <meta name="keywords" content="m_UUID7Counter">
-<meta name="keywords" content="m_UUIDXMLDigits">
 <meta name="keywords" content="m_ClockSeqGuard">
 <meta name="keywords" content="m_DummyNodeId">
 <meta name="keywords" content="m_Namespaces">
@@ -23,6 +22,7 @@
 <meta name="keywords" content="m_UsePseudoNodeId">
 <meta name="keywords" content="UUID_MAX">
 <meta name="keywords" content="UUID_NIL">
+<meta name="keywords" content="m_UUIDXMLDigits">
 <meta name="keywords" content="fromXMLId()">
 <meta name="keywords" content="getClockSequence()">
 <meta name="keywords" content="getNamespaceUUID()">
@@ -51,7 +51,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -109,7 +109,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#m_ClockSeq" tabindex="0">m_ClockSeq</a></li>
 <li><a href="#m_LastClockSeqRequest" tabindex="0">m_LastClockSeqRequest</a></li>
 <li><a href="#m_UUID7Counter" tabindex="0">m_UUID7Counter</a></li>
-<li><a href="#m_UUIDXMLDigits" tabindex="0">m_UUIDXMLDigits</a></li>
 <li><a href="#m_ClockSeqGuard" tabindex="0">m_ClockSeqGuard</a></li>
 <li><a href="#m_DummyNodeId" tabindex="0">m_DummyNodeId</a></li>
 <li><a href="#m_Namespaces" tabindex="0">m_Namespaces</a></li>
@@ -117,6 +116,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#m_UsePseudoNodeId" tabindex="0">m_UsePseudoNodeId</a></li>
 <li><a href="#UUID_MAX" tabindex="0">UUID_MAX</a></li>
 <li><a href="#UUID_NIL" tabindex="0">UUID_NIL</a></li>
+<li><a href="#m_UUIDXMLDigits" tabindex="0">m_UUIDXMLDigits</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -159,7 +159,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: UniqueIdUtils.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/UtilityClass.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@UtilityClass</a>
@@ -255,10 +255,10 @@ string representation defined by the RFC.</p>
      0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8
  };</pre></div></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: UniqueIdUtils.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.0.5</dd>
 <dt>See Also:</dt>
@@ -305,7 +305,8 @@ string representation defined by the RFC.</p>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="UniqueIdUtils.HashType.html" class="type-name-link" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Two different hash types are used for name-based UUIDs.</div>
+<div class="block">Two different hash types are used for name-based
+UUIDs.</div>
 </div>
 </div>
 </section>
@@ -322,7 +323,8 @@ string representation defined by the RFC.</p>
 <div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></code></div>
 <div class="col-second even-row-color"><code><a href="#BIT_MASK" class="member-name-link">BIT_MASK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The bit mask used for the conversion from and to a number.</div>
+<div class="block">The bit mask used for the conversion from and to a
+number.</div>
 </div>
 <div class="col-first odd-row-color"><code>private static long</code></div>
 <div class="col-second odd-row-color"><code><a href="#m_ClockSeq" class="member-name-link">m_ClockSeq</a></code></div>
@@ -417,7 +419,7 @@ instances of type 1: "org.tquadrat.foundation.util.UniqueIdUtils.UsePseudoNodeId
 <div class="col-first even-row-color"><code>private </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">UniqueIdUtils</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">No instance of this class is allowed!</div>
+<div class="block">No instance allowed for this class!</div>
 </div>
 </div>
 </section>
@@ -448,7 +450,8 @@ back to a UUID.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getNamespaceUUID(java.lang.String)" class="member-name-link">getNamespaceUUID</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the UUID for the namespace with the given name.</div>
+<div class="block">Returns the UUID for the namespace with the given
+name.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#listNamespaces()" class="member-name-link">listNamespaces</a>()</code></div>
@@ -459,42 +462,31 @@ back to a UUID.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nameUUIDFromBytes(byte%5B%5D,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromBytes</a><wbr>(byte[]&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Static factory to retrieve a type&nbsp;3 (name based, MD5 hashed) or a
-type&nbsp;5 (name based, SHA hashed) UUID based on the specified byte
-array.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block">Static factory to retrieve a type&nbsp;3 (name based,
+MD5 hashed) or a type&nbsp;5 (name based, SHA hashed) UUID based on the
+specified byte array.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nameUUIDFromString(java.lang.CharSequence,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nameUUIDFromString(java.util.UUID,java.lang.CharSequence,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;namespace,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String, using the
-provided namespace UUID as the prefix.<br>
-<br>This method will always return the same output if the input is the
-same.</div>
+<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String, using
+the provided namespace UUID as the prefix.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#randomUUID()" class="member-name-link">randomUUID</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Static factory to retrieve a type 4 (pseudo randomly generated) UUID.</div>
+<div class="block">Static factory to retrieve a type 4 (pseudo randomly
+generated) UUID.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sequenceUUID(long,long)" class="member-name-link">sequenceUUID</a><wbr>(long&nbsp;mostSignificant,
@@ -506,31 +498,32 @@ same.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#timebasedUUID()" class="member-name-link">timebasedUUID</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a time-based (version type 1) UUID using the internal node id.</div>
+<div class="block">Creates a time-based (version type 1) UUID using the
+internal node id.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#timebasedUUID(long)" class="member-name-link">timebasedUUID</a><wbr>(long&nbsp;nodeId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a time-based (version type 1) UUID, using the given node id.</div>
+<div class="block">Creates a time-based (version type 1) UUID, using the
+given node id.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#timebasedUUIDFromDummyNode()" class="member-name-link">timebasedUUIDFromDummyNode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a time-based (version type 1) UUID from a dummy node id.</div>
+<div class="block">Creates a time-based (version type 1) UUID from a dummy
+node id.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#timebasedUUIDFromNodeName(java.lang.CharSequence)" class="member-name-link">timebasedUUIDFromNodeName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;nodeName)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Creates a time-based (version type 1) UUID from the given node
-name.<br>
-<br>The provided node name will be hashed (using MD5), the bytes from
-the result will be converted into
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link"><code>BigInteger</code></a>.</div>
+<div class="block">Creates a time-based (version type 1) UUID from the given
+node name.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toXMLId(java.util.UUID)" class="member-name-link">toXMLId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;input)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Converts a UUID to a String that can be used as an XML id.</div>
+<div class="block">Converts a UUID to a String that can be used as an XML
+id.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#uuidFromNumber(java.math.BigInteger)" class="member-name-link">uuidFromNumber</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a>&nbsp;value)</code></div>
@@ -580,8 +573,9 @@ that represents the given UUID.</div>
 <section class="detail" id="BIT_MASK">
 <h3>BIT_MASK</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-193">BIT_MASK</a></span></div>
-<div class="block">The bit mask used for the conversion from and to a number.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-195">BIT_MASK</a></span></div>
+<div class="block"><p>The bit mask used for the conversion from and to a
+number.</p></div>
 </div>
 </section>
 </li>
@@ -589,8 +583,8 @@ that represents the given UUID.</div>
 <section class="detail" id="ONE_HUNDRED">
 <h3>ONE_HUNDRED</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-198">ONE_HUNDRED</a></span></div>
-<div class="block">Divisor for the calculation of the timestamp.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-200">ONE_HUNDRED</a></span></div>
+<div class="block"><p>Divisor for the calculation of the timestamp.</p></div>
 </div>
 </section>
 </li>
@@ -600,7 +594,7 @@ that represents the given UUID.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-213">PROPERTY_USE_PSEUDO_NODE_ID</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-215">PROPERTY_USE_PSEUDO_NODE_ID</a></span></div>
 <div class="block"><p>The name for the internal system property for the flag
 controlling that only pseudo node ids should be used to generate
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>
@@ -628,8 +622,8 @@ node id, if available.</p>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-219">UUID_Size</a></span></div>
-<div class="block">The character count for a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>: 36.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-221">UUID_Size</a></span></div>
+<div class="block"><p>The character count for a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>: 36.</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -645,8 +639,8 @@ node id, if available.</p>
 <section class="detail" id="m_ClockSeq">
 <h3>m_ClockSeq</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static volatile</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-228">m_ClockSeq</a></span></div>
-<div class="block">The clock sequence.</div>
+<div class="member-signature"><span class="modifiers">private static volatile</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-230">m_ClockSeq</a></span></div>
+<div class="block"><p>The clock sequence.</p></div>
 </div>
 </section>
 </li>
@@ -654,8 +648,8 @@ node id, if available.</p>
 <section class="detail" id="m_LastClockSeqRequest">
 <h3>m_LastClockSeqRequest</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static volatile</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-233">m_LastClockSeqRequest</a></span></div>
-<div class="block">The last time when a clock sequence was requested.</div>
+<div class="member-signature"><span class="modifiers">private static volatile</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-235">m_LastClockSeqRequest</a></span></div>
+<div class="block"><p>The last time when a clock sequence was requested.</p></div>
 </div>
 </section>
 </li>
@@ -663,21 +657,8 @@ node id, if available.</p>
 <section class="detail" id="m_UUID7Counter">
 <h3>m_UUID7Counter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html" title="class or interface in java.util.concurrent.atomic" class="external-link">AtomicInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-238">m_UUID7Counter</a></span></div>
-<div class="block">The counter for version 7 UUIDs.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="m_UUIDXMLDigits">
-<h3>m_UUIDXMLDigits</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
-     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.3.0")
-</span><span class="modifiers">private static final</span>&nbsp;<span class="return-type">char[][]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-248">m_UUIDXMLDigits</a></span></div>
-<div class="block"><p>The digits that are used for an XML safe UUID. The first
-array holds the original digits, the second array those for the XML
-id.</p></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html" title="class or interface in java.util.concurrent.atomic" class="external-link">AtomicInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-240">m_UUID7Counter</a></span></div>
+<div class="block"><p>The counter for version 7 UUIDs.</p></div>
 </div>
 </section>
 </li>
@@ -685,8 +666,8 @@ id.</p></div>
 <section class="detail" id="m_ClockSeqGuard">
 <h3>m_ClockSeqGuard</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">AutoLock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-275">m_ClockSeqGuard</a></span></div>
-<div class="block">The guard for the clock sequence.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">AutoLock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-248">m_ClockSeqGuard</a></span></div>
+<div class="block"><p>The guard for the clock sequence.</p></div>
 </div>
 </section>
 </li>
@@ -694,7 +675,7 @@ id.</p></div>
 <section class="detail" id="m_DummyNodeId">
 <h3>m_DummyNodeId</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-281">m_DummyNodeId</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-254">m_DummyNodeId</a></span></div>
 <div class="block">The dummy node id that is used to generate UUIDs, if required. This is
 always a random value.</div>
 </div>
@@ -704,7 +685,7 @@ always a random value.</div>
 <section class="detail" id="m_Namespaces">
 <h3>m_Namespaces</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-287">m_Namespaces</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-260">m_Namespaces</a></span></div>
 <div class="block">The UUIDs for the predefined name spaces, according to RFC 4122.</div>
 </div>
 </section>
@@ -713,7 +694,7 @@ always a random value.</div>
 <section class="detail" id="m_NodeId">
 <h3>m_NodeId</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-294">m_NodeId</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-267">m_NodeId</a></span></div>
 <div class="block">The node id that is used to generate UUIDs. This is either the MAC
 address of one of the NICs in the current system, or a random value.</div>
 </div>
@@ -723,7 +704,7 @@ address of one of the NICs in the current system, or a random value.</div>
 <section class="detail" id="m_UsePseudoNodeId">
 <h3>m_UsePseudoNodeId</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-305">m_UsePseudoNodeId</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-278">m_UsePseudoNodeId</a></span></div>
 <div class="block">This flag controls if
 <a href="#m_NodeId"><code>m_NodeId</code></a>
 is forced to be a random value.<br>
@@ -739,7 +720,7 @@ is forced to be a random value.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-311">UUID_MAX</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-284">UUID_MAX</a></span></div>
 <div class="block">The max UUID.</div>
 </div>
 </section>
@@ -750,8 +731,29 @@ is forced to be a random value.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-317">UUID_NIL</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-290">UUID_NIL</a></span></div>
 <div class="block">The nil UUID.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="m_UUIDXMLDigits">
+<h3>m_UUIDXMLDigits</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.3.0")
+</span><span class="modifiers">private static final</span>&nbsp;<span class="return-type">char[][]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-300">m_UUIDXMLDigits</a></span></div>
+<div class="block"><p>The digits that are used for an XML safe UUID. The first
+array holds the original digits, the second array those for the XML
+id.</p></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="#toXMLId(java.util.UUID)"><code>toXMLId(UUID)</code></a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -767,8 +769,8 @@ is forced to be a random value.<br>
 <section class="detail" id="&lt;init&gt;()">
 <h3>UniqueIdUtils</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-267">UniqueIdUtils</a></span>()</div>
-<div class="block">No instance of this class is allowed!</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-352">UniqueIdUtils</a></span>()</div>
+<div class="block"><p>No instance allowed for this class!</p></div>
 </div>
 </section>
 </li>
@@ -786,10 +788,10 @@ is forced to be a random value.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.3.0")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-368">fromXMLId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;input)</span></div>
-<div class="block">Converts an XML safe id that was created through
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-367">fromXMLId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;input)</span></div>
+<div class="block"><p>Converts an XML safe id that was created through
 <a href="#toXMLId(java.util.UUID)"><code>toXMLId(UUID)</code></a>
-back to a UUID.</div>
+back to a UUID.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>input</code> - The XML safe id.</dd>
@@ -806,7 +808,7 @@ back to a UUID.</div>
 <section class="detail" id="getClockSequence(long)">
 <h3>getClockSequence</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-406">getClockSequence</a></span><wbr><span class="parameters">(long&nbsp;currentTime)</span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-405">getClockSequence</a></span><wbr><span class="parameters">(long&nbsp;currentTime)</span></div>
 <div class="block"><p>Returns the clock sequence. It will be initialised with a
 random number on each time the program starts, and it remains unchanged
 until the system detects a clock shift; in that case, it will be
@@ -828,7 +830,8 @@ increased by one.</p>
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-438">getNamespaceUUID</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
-<div class="block">Returns the UUID for the namespace with the given name.</div>
+<div class="block"><p>Returns the UUID for the namespace with the given
+name.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - The name of the namespace.</dd>
@@ -846,7 +849,7 @@ increased by one.</p>
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-446">listNamespaces</a></span>()</div>
-<div class="block">Returns the names of the known UUID namespaces.</div>
+<div class="block"><p>Returns the names of the known UUID namespaces.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The names of the namespaces.</dd>
@@ -862,14 +865,14 @@ increased by one.</p>
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-472">nameUUIDFromBytes</a></span><wbr><span class="parameters">(byte[]&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</span></div>
-<div class="block">Static factory to retrieve a type&nbsp;3 (name based, MD5 hashed) or a
-type&nbsp;5 (name based, SHA hashed) UUID based on the specified byte
-array.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block"><p>Static factory to retrieve a type&nbsp;3 (name based,
+MD5 hashed) or a type&nbsp;5 (name based, SHA hashed) UUID based on the
+specified byte array.</p>
+<p>This method will always return the same output if the input is the
+same.</p>
+<p>The provided name should be prepended with the UUID for a designated
+name space, although this is neither enforced nor checked by this
+method.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A byte array to be used to construct a UUID.</dd>
@@ -894,13 +897,13 @@ this method.</div>
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-520">nameUUIDFromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</span></div>
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block"><p>Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String.</p>
+<p>This method will always return the same output if the input is the
+same.</P>
+<p>The provided name should be prepended with the UUID for a designated
+name space, although this is neither enforced nor checked by this
+method.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - The name base for the UUID.</dd>
@@ -926,11 +929,11 @@ this method.</div>
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-547">nameUUIDFromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;namespace,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</span></div>
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String, using the
-provided namespace UUID as the prefix.<br>
-<br>This method will always return the same output if the input is the
-same.</div>
+<div class="block"><p>Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String, using
+the provided namespace UUID as the prefix.</p>
+<p>This method will always return the same output if the input is the
+same.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>namespace</code> - The UUID for the namespace.</dd>
@@ -955,11 +958,11 @@ same.</div>
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-570">randomUUID</a></span>()</div>
-<div class="block">Static factory to retrieve a type 4 (pseudo randomly generated) UUID.
-The UUID is generated using a cryptographically strong pseudo random
-number generator.<br>
-<br>This is a wrapper for the method with the same name from
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>.</div>
+<div class="block"><p>Static factory to retrieve a type 4 (pseudo randomly
+generated) UUID. The UUID is generated using a cryptographically
+strong pseudo random number generator.</p>
+<p>This is a wrapper for the method with the same name from
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A randomly generated UUID.</dd>
@@ -1003,8 +1006,9 @@ number generator.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-614">timebasedUUID</a></span><wbr><span class="parameters">(long&nbsp;nodeId)</span></div>
-<div class="block">Creates a time-based (version type 1) UUID, using the given node id.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-615">timebasedUUID</a></span><wbr><span class="parameters">(long&nbsp;nodeId)</span></div>
+<div class="block"><p>Creates a time-based (version type 1) UUID, using the
+given node id.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>nodeId</code> - The node id; only the lower 48 bit from this value are
@@ -1021,8 +1025,9 @@ number generator.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-645">timebasedUUID</a></span>()</div>
-<div class="block">Creates a time-based (version type 1) UUID using the internal node id.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-647">timebasedUUID</a></span>()</div>
+<div class="block"><p>Creates a time-based (version type 1) UUID using the
+internal node id.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The UUID.</dd>
@@ -1043,8 +1048,9 @@ number generator.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-660">timebasedUUIDFromDummyNode</a></span>()</div>
-<div class="block">Creates a time-based (version type 1) UUID from a dummy node id.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-663">timebasedUUIDFromDummyNode</a></span>()</div>
+<div class="block"><p>Creates a time-based (version type 1) UUID from a dummy
+node id.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The UUID.</dd>
@@ -1058,16 +1064,16 @@ number generator.<br>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-685">timebasedUUIDFromNodeName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;nodeName)</span></div>
-<div class="block">Creates a time-based (version type 1) UUID from the given node
-name.<br>
-<br>The provided node name will be hashed (using MD5), the bytes from
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-688">timebasedUUIDFromNodeName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;nodeName)</span></div>
+<div class="block"><p>Creates a time-based (version type 1) UUID from the given
+node name.</p>
+<p>The provided node name will be hashed (using MD5), the bytes from
 the result will be converted into
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link"><code>BigInteger</code></a>. Then
 <a href="#timebasedUUID(long)"><code>timebasedUUID(long)</code></a>
 is called with the result from
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html#longValue()" title="class or interface in java.math" class="external-link"><code>BigInteger.longValue()</code></a>,
-called on the value mentioned before.</div>
+called on the value mentioned before.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>nodeName</code> - The node name.</dd>
@@ -1083,8 +1089,9 @@ called on the value mentioned before.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.3.0")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-704">toXMLId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;input)</span></div>
-<div class="block">Converts a UUID to a String that can be used as an XML id.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-708">toXMLId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;input)</span></div>
+<div class="block"><p>Converts a UUID to a String that can be used as an XML
+id.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>input</code> - The UUID.</dd>
@@ -1098,7 +1105,7 @@ called on the value mentioned before.</div>
 <section class="detail" id="uuidFromNumber(java.math.BigInteger)">
 <h3>uuidFromNumber</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-738">uuidFromNumber</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-742">uuidFromNumber</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a>&nbsp;value)</span></div>
 <div class="block"><p>Creates a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link"><code>UUID</code></a>
 from the given number (more precise, the
@@ -1119,7 +1126,7 @@ given
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-778">uuidFromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;uuid)</span>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-782">uuidFromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;uuid)</span>
                                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a>,
 <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/exception/EmptyArgumentException.html" title="class or interface in org.tquadrat.foundation.exception" class="external-link">EmptyArgumentException</a>,
 <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/exception/NullArgumentException.html" title="class or interface in org.tquadrat.foundation.exception" class="external-link">NullArgumentException</a></span></div>
@@ -1168,10 +1175,10 @@ hexDigit               =
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-797">uuidToNumber</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid)</span></div>
-<div class="block">Returns a number (more precise, an instance of
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link">BigInteger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-801">uuidToNumber</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid)</span></div>
+<div class="block"><p>Returns a number (more precise, an instance of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html" title="class or interface in java.math" class="external-link"><code>BigInteger</code></a>)
-that represents the given UUID.</div>
+that represents the given UUID.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>uuid</code> - The UUID to convert.</dd>
@@ -1189,8 +1196,8 @@ that represents the given UUID.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-817">version7UUID</a></span>()</div>
-<div class="block">Creates a time-based (version type 7) UUID.</div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#line-821">version7UUID</a></span>()</div>
+<div class="block"><p>Creates a time-based (version type 7) UUID.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The UUID.</dd>

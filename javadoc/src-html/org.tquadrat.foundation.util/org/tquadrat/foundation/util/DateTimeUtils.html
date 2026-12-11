@@ -39,249 +39,459 @@
 <span class="source-line-no">026</span><span id="line-26">import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
 <span class="source-line-no">028</span><span id="line-28">import java.time.DateTimeException;</span>
-<span class="source-line-no">029</span><span id="line-29">import java.time.ZoneId;</span>
-<span class="source-line-no">030</span><span id="line-30">import java.time.ZoneOffset;</span>
-<span class="source-line-no">031</span><span id="line-31">import java.time.temporal.TemporalAccessor;</span>
-<span class="source-line-no">032</span><span id="line-32">import java.time.zone.ZoneRulesException;</span>
-<span class="source-line-no">033</span><span id="line-33">import java.util.HashMap;</span>
-<span class="source-line-no">034</span><span id="line-34">import java.util.Map;</span>
-<span class="source-line-no">035</span><span id="line-35">import java.util.TimeZone;</span>
-<span class="source-line-no">036</span><span id="line-36"></span>
-<span class="source-line-no">037</span><span id="line-37">import org.apiguardian.api.API;</span>
-<span class="source-line-no">038</span><span id="line-38">import org.tquadrat.foundation.annotation.ClassVersion;</span>
-<span class="source-line-no">039</span><span id="line-39">import org.tquadrat.foundation.annotation.UtilityClass;</span>
-<span class="source-line-no">040</span><span id="line-40">import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;</span>
-<span class="source-line-no">041</span><span id="line-41">import org.tquadrat.foundation.lang.SoftLazy;</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">/**</span>
-<span class="source-line-no">044</span><span id="line-44"> *  Additional helpers for the work with date/time values.</span>
-<span class="source-line-no">045</span><span id="line-45"> *</span>
-<span class="source-line-no">046</span><span id="line-46"> *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org</span>
-<span class="source-line-no">047</span><span id="line-47"> *  @version $Id: DateTimeUtils.java 1258 2026-06-04 18:33:06Z tquadrat $</span>
-<span class="source-line-no">048</span><span id="line-48"> *  @since 0.3.0</span>
-<span class="source-line-no">049</span><span id="line-49"> *</span>
-<span class="source-line-no">050</span><span id="line-50"> *  @UMLGraph.link</span>
-<span class="source-line-no">051</span><span id="line-51"> */</span>
-<span class="source-line-no">052</span><span id="line-52">@UtilityClass</span>
-<span class="source-line-no">053</span><span id="line-53">@ClassVersion( sourceVersion = "$Id: DateTimeUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )</span>
-<span class="source-line-no">054</span><span id="line-54">@API( status = STABLE, since = "0.3.0" )</span>
-<span class="source-line-no">055</span><span id="line-55">public final class DateTimeUtils</span>
-<span class="source-line-no">056</span><span id="line-56">{</span>
-<span class="source-line-no">057</span><span id="line-57">        /*------------------------*\</span>
-<span class="source-line-no">058</span><span id="line-58">    ====** Static Initialisations **===========================================</span>
-<span class="source-line-no">059</span><span id="line-59">        \*------------------------*/</span>
-<span class="source-line-no">060</span><span id="line-60">    /**</span>
-<span class="source-line-no">061</span><span id="line-61">     *  The alias map.</span>
-<span class="source-line-no">062</span><span id="line-62">     *</span>
-<span class="source-line-no">063</span><span id="line-63">     *  @since 0.3.0</span>
-<span class="source-line-no">064</span><span id="line-64">     *  @see #createZoneIdAliasMap()</span>
-<span class="source-line-no">065</span><span id="line-65">     */</span>
-<span class="source-line-no">066</span><span id="line-66">    @API( status = INTERNAL, since = "0.4.0" )</span>
-<span class="source-line-no">067</span><span id="line-67">    private static final SoftLazy&lt;Map&lt;String,String&gt;&gt; m_ZoneIdAliasMap;</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">    /**</span>
-<span class="source-line-no">070</span><span id="line-70">     *  The cached zone ids.</span>
-<span class="source-line-no">071</span><span id="line-71">     */</span>
-<span class="source-line-no">072</span><span id="line-72">    @SuppressWarnings( "StaticCollection" )</span>
-<span class="source-line-no">073</span><span id="line-73">    private static final Map&lt;String,ZoneId&gt; m_ZoneIdCache = new HashMap&lt;&gt;();</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">    static</span>
-<span class="source-line-no">076</span><span id="line-76">    {</span>
-<span class="source-line-no">077</span><span id="line-77">        //---* Initialise the ZoneId Alias Map *-------------------------------</span>
-<span class="source-line-no">078</span><span id="line-78">        m_ZoneIdAliasMap = SoftLazy.use( DateTimeUtils::createZoneIdAliasMap );</span>
-<span class="source-line-no">079</span><span id="line-79">    }</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">        /*--------------*\</span>
-<span class="source-line-no">082</span><span id="line-82">    ====** Constructors **=====================================================</span>
-<span class="source-line-no">083</span><span id="line-83">        \*--------------*/</span>
-<span class="source-line-no">084</span><span id="line-84">    /**</span>
-<span class="source-line-no">085</span><span id="line-85">     *  No instance allowed for this class!</span>
-<span class="source-line-no">086</span><span id="line-86">     */</span>
-<span class="source-line-no">087</span><span id="line-87">    private DateTimeUtils() { throw new PrivateConstructorForStaticClassCalledError( DateTimeUtils.class ); }</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">        /*---------*\</span>
-<span class="source-line-no">090</span><span id="line-90">    ====** Methods **==========================================================</span>
-<span class="source-line-no">091</span><span id="line-91">        \*---------*/</span>
-<span class="source-line-no">092</span><span id="line-92">    /**</span>
-<span class="source-line-no">093</span><span id="line-93">     *  Creates the alias map for the old (deprecated) zone ids that are used</span>
-<span class="source-line-no">094</span><span id="line-94">     *  for the call to</span>
-<span class="source-line-no">095</span><span id="line-95">     *  {@link ZoneId#of(String, java.util.Map)}</span>
-<span class="source-line-no">096</span><span id="line-96">     *  to retrieve a</span>
-<span class="source-line-no">097</span><span id="line-97">     *  {@link ZoneId}</span>
-<span class="source-line-no">098</span><span id="line-98">     *  instance for the given zone id.</span>
-<span class="source-line-no">099</span><span id="line-99">     *</span>
-<span class="source-line-no">100</span><span id="line-100">     *  @return The alias map.</span>
-<span class="source-line-no">101</span><span id="line-101">     *</span>
-<span class="source-line-no">102</span><span id="line-102">     *  @since 0.4.0</span>
-<span class="source-line-no">103</span><span id="line-103">     */</span>
-<span class="source-line-no">104</span><span id="line-104">    @API( status = STABLE, since = "0.4.0" )</span>
-<span class="source-line-no">105</span><span id="line-105">    public static final Map&lt;String,String&gt; createZoneIdAliasMap()</span>
-<span class="source-line-no">106</span><span id="line-106">    {</span>
-<span class="source-line-no">107</span><span id="line-107">        final var retValue = stream( TimeZone.getAvailableIDs() )</span>
-<span class="source-line-no">108</span><span id="line-108">            .filter( id -&gt; !ZoneId.getAvailableZoneIds().contains( id ) )</span>
-<span class="source-line-no">109</span><span id="line-109">            .collect( toMap( identity(), id -&gt; TimeZone.getTimeZone( id ).toZoneId().normalized().toString() ) );</span>
-<span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">112</span><span id="line-112">        return retValue;</span>
-<span class="source-line-no">113</span><span id="line-113">    }   //  createZoneIdAliasMap()</span>
-<span class="source-line-no">114</span><span id="line-114"></span>
-<span class="source-line-no">115</span><span id="line-115">    /**</span>
-<span class="source-line-no">116</span><span id="line-116">     *  &lt;p&gt;{@summary Returns the alias map for the zone id, holding the</span>
-<span class="source-line-no">117</span><span id="line-117">     *  deprecated ids.} If not yet created, the alias map will be</span>
-<span class="source-line-no">118</span><span id="line-118">     *  created by a call to</span>
-<span class="source-line-no">119</span><span id="line-119">     *  {@link #createZoneIdAliasMap()}</span>
-<span class="source-line-no">120</span><span id="line-120">     *  and the result to that call will be cached for future calls.&lt;/p&gt;</span>
-<span class="source-line-no">121</span><span id="line-121">     *</span>
-<span class="source-line-no">122</span><span id="line-122">     *  @return The alias map.</span>
-<span class="source-line-no">123</span><span id="line-123">     *</span>
-<span class="source-line-no">124</span><span id="line-124">     *  @see #createZoneIdAliasMap()</span>
-<span class="source-line-no">125</span><span id="line-125">     *</span>
-<span class="source-line-no">126</span><span id="line-126">     *  @since 0.4.0</span>
-<span class="source-line-no">127</span><span id="line-127">     */</span>
-<span class="source-line-no">128</span><span id="line-128">    @API( status = STABLE, since = "0.4.0" )</span>
-<span class="source-line-no">129</span><span id="line-129">    public static final Map&lt;String,String&gt; getZoneIdAliasMap() { return m_ZoneIdAliasMap.get(); }</span>
-<span class="source-line-no">130</span><span id="line-130"></span>
-<span class="source-line-no">131</span><span id="line-131">    /**</span>
-<span class="source-line-no">132</span><span id="line-132">     *  &lt;p&gt;{@summary Replaces the given instance of</span>
-<span class="source-line-no">133</span><span id="line-133">     *  {@link ZoneId}</span>
-<span class="source-line-no">134</span><span id="line-134">     *  by one from the cache.}&lt;/p&gt;</span>
-<span class="source-line-no">135</span><span id="line-135">     *</span>
-<span class="source-line-no">136</span><span id="line-136">     *  @param  zoneId  The instance of {@code ZoneId} that needs to be</span>
-<span class="source-line-no">137</span><span id="line-137">     *      replaced.</span>
-<span class="source-line-no">138</span><span id="line-138">     *  @return The instance of {@code ZoneId} from the cache; this may be the</span>
-<span class="source-line-no">139</span><span id="line-139">     *      same as the argument in case the zone id was not yet in the cache.</span>
+<span class="source-line-no">029</span><span id="line-29">import java.time.Duration;</span>
+<span class="source-line-no">030</span><span id="line-30">import java.time.Instant;</span>
+<span class="source-line-no">031</span><span id="line-31">import java.time.LocalDate;</span>
+<span class="source-line-no">032</span><span id="line-32">import java.time.LocalDateTime;</span>
+<span class="source-line-no">033</span><span id="line-33">import java.time.LocalTime;</span>
+<span class="source-line-no">034</span><span id="line-34">import java.time.OffsetTime;</span>
+<span class="source-line-no">035</span><span id="line-35">import java.time.Period;</span>
+<span class="source-line-no">036</span><span id="line-36">import java.time.Year;</span>
+<span class="source-line-no">037</span><span id="line-37">import java.time.YearMonth;</span>
+<span class="source-line-no">038</span><span id="line-38">import java.time.ZoneId;</span>
+<span class="source-line-no">039</span><span id="line-39">import java.time.ZoneOffset;</span>
+<span class="source-line-no">040</span><span id="line-40">import java.time.chrono.HijrahDate;</span>
+<span class="source-line-no">041</span><span id="line-41">import java.time.chrono.JapaneseDate;</span>
+<span class="source-line-no">042</span><span id="line-42">import java.time.chrono.MinguoDate;</span>
+<span class="source-line-no">043</span><span id="line-43">import java.time.chrono.ThaiBuddhistDate;</span>
+<span class="source-line-no">044</span><span id="line-44">import java.time.temporal.ChronoUnit;</span>
+<span class="source-line-no">045</span><span id="line-45">import java.time.temporal.Temporal;</span>
+<span class="source-line-no">046</span><span id="line-46">import java.time.temporal.TemporalAccessor;</span>
+<span class="source-line-no">047</span><span id="line-47">import java.time.temporal.TemporalAmount;</span>
+<span class="source-line-no">048</span><span id="line-48">import java.time.zone.ZoneRulesException;</span>
+<span class="source-line-no">049</span><span id="line-49">import java.util.HashMap;</span>
+<span class="source-line-no">050</span><span id="line-50">import java.util.Map;</span>
+<span class="source-line-no">051</span><span id="line-51">import java.util.TimeZone;</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">import org.apiguardian.api.API;</span>
+<span class="source-line-no">054</span><span id="line-54">import org.tquadrat.foundation.annotation.ClassVersion;</span>
+<span class="source-line-no">055</span><span id="line-55">import org.tquadrat.foundation.annotation.UtilityClass;</span>
+<span class="source-line-no">056</span><span id="line-56">import org.tquadrat.foundation.exception.BlankArgumentException;</span>
+<span class="source-line-no">057</span><span id="line-57">import org.tquadrat.foundation.exception.EmptyArgumentException;</span>
+<span class="source-line-no">058</span><span id="line-58">import org.tquadrat.foundation.exception.NullArgumentException;</span>
+<span class="source-line-no">059</span><span id="line-59">import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;</span>
+<span class="source-line-no">060</span><span id="line-60">import org.tquadrat.foundation.lang.SoftLazy;</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">/**</span>
+<span class="source-line-no">063</span><span id="line-63"> *  &lt;p&gt;{@summary Additional helpers for the work with date/time values.}&lt;/p&gt;</span>
+<span class="source-line-no">064</span><span id="line-64"> *</span>
+<span class="source-line-no">065</span><span id="line-65"> *  @author Thomas Thrien - thomas.thrien@tquadrat.org</span>
+<span class="source-line-no">066</span><span id="line-66"> *  @version $Id: DateTimeUtils.java 1334 2026-12-11 16:19:13Z tquadrat $</span>
+<span class="source-line-no">067</span><span id="line-67"> *  @since 0.3.0</span>
+<span class="source-line-no">068</span><span id="line-68"> *</span>
+<span class="source-line-no">069</span><span id="line-69"> *  @UMLGraph.link</span>
+<span class="source-line-no">070</span><span id="line-70"> */</span>
+<span class="source-line-no">071</span><span id="line-71">@UtilityClass</span>
+<span class="source-line-no">072</span><span id="line-72">@ClassVersion( sourceVersion = "$Id: DateTimeUtils.java 1334 2026-12-11 16:19:13Z tquadrat $" )</span>
+<span class="source-line-no">073</span><span id="line-73">@API( status = STABLE, since = "0.3.0" )</span>
+<span class="source-line-no">074</span><span id="line-74">public final class DateTimeUtils</span>
+<span class="source-line-no">075</span><span id="line-75">{</span>
+<span class="source-line-no">076</span><span id="line-76">        /*------------------------*\</span>
+<span class="source-line-no">077</span><span id="line-77">    ====** Static Initialisations **===========================================</span>
+<span class="source-line-no">078</span><span id="line-78">        \*------------------------*/</span>
+<span class="source-line-no">079</span><span id="line-79">    /**</span>
+<span class="source-line-no">080</span><span id="line-80">     *  &lt;p&gt;{@summary The alias map.}&lt;/p&gt;</span>
+<span class="source-line-no">081</span><span id="line-81">     *</span>
+<span class="source-line-no">082</span><span id="line-82">     *  @since 0.3.0</span>
+<span class="source-line-no">083</span><span id="line-83">     *  @see #createZoneIdAliasMap()</span>
+<span class="source-line-no">084</span><span id="line-84">     */</span>
+<span class="source-line-no">085</span><span id="line-85">    @API( status = INTERNAL, since = "0.4.0" )</span>
+<span class="source-line-no">086</span><span id="line-86">    private static final SoftLazy&lt;Map&lt;String,String&gt;&gt; m_ZoneIdAliasMap;</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">    /**</span>
+<span class="source-line-no">089</span><span id="line-89">     *  &lt;p&gt;{@summary The cached zone ids.}&lt;/p&gt;</span>
+<span class="source-line-no">090</span><span id="line-90">     */</span>
+<span class="source-line-no">091</span><span id="line-91">    @SuppressWarnings( "StaticCollection" )</span>
+<span class="source-line-no">092</span><span id="line-92">    private static final Map&lt;String,ZoneId&gt; m_ZoneIdCache = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">093</span><span id="line-93"></span>
+<span class="source-line-no">094</span><span id="line-94">    static</span>
+<span class="source-line-no">095</span><span id="line-95">    {</span>
+<span class="source-line-no">096</span><span id="line-96">        //---* Initialise the ZoneId Alias Map *-------------------------------</span>
+<span class="source-line-no">097</span><span id="line-97">        m_ZoneIdAliasMap = SoftLazy.use( DateTimeUtils::createZoneIdAliasMap );</span>
+<span class="source-line-no">098</span><span id="line-98">    }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">        /*--------------*\</span>
+<span class="source-line-no">101</span><span id="line-101">    ====** Constructors **=====================================================</span>
+<span class="source-line-no">102</span><span id="line-102">        \*--------------*/</span>
+<span class="source-line-no">103</span><span id="line-103">    /**</span>
+<span class="source-line-no">104</span><span id="line-104">     *  &lt;p&gt;{@summary {@noInstance}}&lt;/p&gt;</span>
+<span class="source-line-no">105</span><span id="line-105">     */</span>
+<span class="source-line-no">106</span><span id="line-106">    private DateTimeUtils() { throw new PrivateConstructorForStaticClassCalledError( DateTimeUtils.class ); }</span>
+<span class="source-line-no">107</span><span id="line-107"></span>
+<span class="source-line-no">108</span><span id="line-108">        /*---------*\</span>
+<span class="source-line-no">109</span><span id="line-109">    ====** Methods **==========================================================</span>
+<span class="source-line-no">110</span><span id="line-110">        \*---------*/</span>
+<span class="source-line-no">111</span><span id="line-111">    /**</span>
+<span class="source-line-no">112</span><span id="line-112">     *  &lt;p&gt;{@summary Creates the alias map for the old (deprecated) zone ids</span>
+<span class="source-line-no">113</span><span id="line-113">     *  that are used for the call to</span>
+<span class="source-line-no">114</span><span id="line-114">     *  {@link ZoneId#of(String, Map)}</span>
+<span class="source-line-no">115</span><span id="line-115">     *  to retrieve a</span>
+<span class="source-line-no">116</span><span id="line-116">     *  {@link ZoneId}</span>
+<span class="source-line-no">117</span><span id="line-117">     *  instance for the given zone id.}&lt;/p&gt;</span>
+<span class="source-line-no">118</span><span id="line-118">     *</span>
+<span class="source-line-no">119</span><span id="line-119">     *  @return The alias map.</span>
+<span class="source-line-no">120</span><span id="line-120">     *</span>
+<span class="source-line-no">121</span><span id="line-121">     *  @since 0.4.0</span>
+<span class="source-line-no">122</span><span id="line-122">     */</span>
+<span class="source-line-no">123</span><span id="line-123">    @API( status = STABLE, since = "0.4.0" )</span>
+<span class="source-line-no">124</span><span id="line-124">    public static final Map&lt;String,String&gt; createZoneIdAliasMap()</span>
+<span class="source-line-no">125</span><span id="line-125">    {</span>
+<span class="source-line-no">126</span><span id="line-126">        final var retValue = stream( TimeZone.getAvailableIDs() )</span>
+<span class="source-line-no">127</span><span id="line-127">            .filter( id -&gt; !ZoneId.getAvailableZoneIds().contains( id ) )</span>
+<span class="source-line-no">128</span><span id="line-128">            .collect( toMap( identity(), id -&gt; TimeZone.getTimeZone( id ).toZoneId().normalized().toString() ) );</span>
+<span class="source-line-no">129</span><span id="line-129"></span>
+<span class="source-line-no">130</span><span id="line-130">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">131</span><span id="line-131">        return retValue;</span>
+<span class="source-line-no">132</span><span id="line-132">    }   //  createZoneIdAliasMap()</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">    /**</span>
+<span class="source-line-no">135</span><span id="line-135">     *  &lt;p&gt;{@summary Returns the alias map for the zone id, holding the</span>
+<span class="source-line-no">136</span><span id="line-136">     *  deprecated ids.} If not yet created, the alias map will be</span>
+<span class="source-line-no">137</span><span id="line-137">     *  created by a call to</span>
+<span class="source-line-no">138</span><span id="line-138">     *  {@link #createZoneIdAliasMap()}</span>
+<span class="source-line-no">139</span><span id="line-139">     *  and the result to that call will be cached for future calls.&lt;/p&gt;</span>
 <span class="source-line-no">140</span><span id="line-140">     *</span>
-<span class="source-line-no">141</span><span id="line-141">     *  @see #retrieveCachedZoneId(String)</span>
-<span class="source-line-no">142</span><span id="line-142">     */</span>
-<span class="source-line-no">143</span><span id="line-143">    public static final ZoneId replaceByCachedZoneId( final ZoneId zoneId )</span>
-<span class="source-line-no">144</span><span id="line-144">    {</span>
-<span class="source-line-no">145</span><span id="line-145">        final ZoneId retValue;</span>
-<span class="source-line-no">146</span><span id="line-146">        synchronized( m_ZoneIdCache )</span>
-<span class="source-line-no">147</span><span id="line-147">        {</span>
-<span class="source-line-no">148</span><span id="line-148">            retValue = m_ZoneIdCache.computeIfAbsent( requireNonNullArgument( zoneId, "zoneId" ).getId(), _ -&gt; zoneId );</span>
-<span class="source-line-no">149</span><span id="line-149">        }</span>
-<span class="source-line-no">150</span><span id="line-150"></span>
-<span class="source-line-no">151</span><span id="line-151">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">152</span><span id="line-152">        return retValue;</span>
-<span class="source-line-no">153</span><span id="line-153">    }   //  replaceByCachedZoneId()</span>
-<span class="source-line-no">154</span><span id="line-154"></span>
-<span class="source-line-no">155</span><span id="line-155">    /**</span>
-<span class="source-line-no">156</span><span id="line-156">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
-<span class="source-line-no">157</span><span id="line-157">     *  {@link ZoneId}.}&lt;/p&gt;</span>
+<span class="source-line-no">141</span><span id="line-141">     *  @return The alias map.</span>
+<span class="source-line-no">142</span><span id="line-142">     *</span>
+<span class="source-line-no">143</span><span id="line-143">     *  @see #createZoneIdAliasMap()</span>
+<span class="source-line-no">144</span><span id="line-144">     *</span>
+<span class="source-line-no">145</span><span id="line-145">     *  @since 0.4.0</span>
+<span class="source-line-no">146</span><span id="line-146">     */</span>
+<span class="source-line-no">147</span><span id="line-147">    @API( status = STABLE, since = "0.4.0" )</span>
+<span class="source-line-no">148</span><span id="line-148">    public static final Map&lt;String,String&gt; getZoneIdAliasMap() { return m_ZoneIdAliasMap.get(); }</span>
+<span class="source-line-no">149</span><span id="line-149"></span>
+<span class="source-line-no">150</span><span id="line-150">    /**</span>
+<span class="source-line-no">151</span><span id="line-151">     *  &lt;p&gt;{@summary Obtains the</span>
+<span class="source-line-no">152</span><span id="line-152">     *  {@link Instant}</span>
+<span class="source-line-no">153</span><span id="line-153">     *  from the given</span>
+<span class="source-line-no">154</span><span id="line-154">     *  {@link Temporal}.}&lt;/p&gt;</span>
+<span class="source-line-no">155</span><span id="line-155">     *</span>
+<span class="source-line-no">156</span><span id="line-156">     *  @param  t   The {@code Temporal} instance.</span>
+<span class="source-line-no">157</span><span id="line-157">     *  @return The related {@code Instant} instance.</span>
 <span class="source-line-no">158</span><span id="line-158">     *</span>
-<span class="source-line-no">159</span><span id="line-159">     *  &lt;p&gt;Usually, each call to</span>
-<span class="source-line-no">160</span><span id="line-160">     *  {@link ZoneId#of(String)}</span>
-<span class="source-line-no">161</span><span id="line-161">     *  returns a new instance, even if the argument remains the same. This</span>
-<span class="source-line-no">162</span><span id="line-162">     *  means that it cannot be assumed that&lt;/p&gt;</span>
-<span class="source-line-no">163</span><span id="line-163">     *  &lt;div class="source-container"&gt;&lt;pre&gt;ZoneId.of( "UTC" ) == ZoneId.of( "UTC" )&lt;/pre&gt;&lt;/div&gt;</span>
-<span class="source-line-no">164</span><span id="line-164">     *  &lt;p&gt;returns {@true} (although it cannot be excluded either).&lt;/p&gt;</span>
-<span class="source-line-no">165</span><span id="line-165">     *  &lt;p&gt;If an application uses {@code ZoneId}s a lot, this could cause</span>
-<span class="source-line-no">166</span><span id="line-166">     *  significant memory pressure, so it would make sense to cache them.&lt;/p&gt;</span>
-<span class="source-line-no">167</span><span id="line-167">     *  &lt;p&gt;This is safe because the instances of {@code ZoneId} are immutable</span>
-<span class="source-line-no">168</span><span id="line-168">     *  (the documentation says, they should be treated as</span>
-<span class="source-line-no">169</span><span id="line-169">     *  &lt;i&gt;ValueBased&lt;/i&gt;).&lt;/p&gt;</span>
-<span class="source-line-no">170</span><span id="line-170">     *  &lt;p&gt;As the number of distinct timezones is limited, there is no</span>
-<span class="source-line-no">171</span><span id="line-171">     *  housekeeping for the cache itself.&lt;/p&gt;</span>
-<span class="source-line-no">172</span><span id="line-172">     *</span>
-<span class="source-line-no">173</span><span id="line-173">     *  @note The id strings are case-sensitive!</span>
-<span class="source-line-no">174</span><span id="line-174">     *</span>
-<span class="source-line-no">175</span><span id="line-175">     *  @param  id  The id for the time zone.</span>
-<span class="source-line-no">176</span><span id="line-176">     *  @return The instance of {@code ZoneId} for the given id.</span>
-<span class="source-line-no">177</span><span id="line-177">     *  @throws DateTimeException   The given id has an invalid format.</span>
-<span class="source-line-no">178</span><span id="line-178">     *  @throws ZoneRulesException  The given id is a region id that cannot be</span>
-<span class="source-line-no">179</span><span id="line-179">     *      found.</span>
-<span class="source-line-no">180</span><span id="line-180">     *</span>
-<span class="source-line-no">181</span><span id="line-181">     *  @see &lt;a href="https://stackoverflow.com/a/77660700/1554195"&gt;stackoverflow: &amp;quot;Many instances of java.time.ZoneRegion in Java heap&amp;quot;&lt;/a&gt;</span>
-<span class="source-line-no">182</span><span id="line-182">     */</span>
-<span class="source-line-no">183</span><span id="line-183">    public static final ZoneId retrieveCachedZoneId( final String id ) throws DateTimeException, ZoneRulesException</span>
-<span class="source-line-no">184</span><span id="line-184">    {</span>
-<span class="source-line-no">185</span><span id="line-185">        final ZoneId retValue;</span>
-<span class="source-line-no">186</span><span id="line-186">        synchronized( m_ZoneIdCache )</span>
-<span class="source-line-no">187</span><span id="line-187">        {</span>
-<span class="source-line-no">188</span><span id="line-188">            retValue = m_ZoneIdCache.computeIfAbsent( requireNotBlankArgument( id, "id" ), ZoneId::of );</span>
-<span class="source-line-no">189</span><span id="line-189">        }</span>
-<span class="source-line-no">190</span><span id="line-190"></span>
-<span class="source-line-no">191</span><span id="line-191">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">192</span><span id="line-192">        return retValue;</span>
-<span class="source-line-no">193</span><span id="line-193">    }   //  retrievedCachedZoneId()</span>
-<span class="source-line-no">194</span><span id="line-194"></span>
-<span class="source-line-no">195</span><span id="line-195">    /**</span>
-<span class="source-line-no">196</span><span id="line-196">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
-<span class="source-line-no">197</span><span id="line-197">     *  {@link ZoneId}</span>
-<span class="source-line-no">198</span><span id="line-198">     *  using a map of aliases.}&lt;/p&gt;</span>
-<span class="source-line-no">199</span><span id="line-199">     *</span>
-<span class="source-line-no">200</span><span id="line-200">     *  @param  id  The id for the time zone.</span>
-<span class="source-line-no">201</span><span id="line-201">     *  @param  aliases A map of alias zone ids (typically abbreviations) to</span>
-<span class="source-line-no">202</span><span id="line-202">     *      real zone ids.</span>
-<span class="source-line-no">203</span><span id="line-203">     *  @return The instance of {@code ZoneId} for the given id.</span>
-<span class="source-line-no">204</span><span id="line-204">     *  @throws DateTimeException   The given id has an invalid format.</span>
-<span class="source-line-no">205</span><span id="line-205">     *  @throws ZoneRulesException  The given id is a region id that cannot be</span>
-<span class="source-line-no">206</span><span id="line-206">     *      found.</span>
-<span class="source-line-no">207</span><span id="line-207">     *</span>
-<span class="source-line-no">208</span><span id="line-208">     *  @see #retrieveCachedZoneId(String)</span>
-<span class="source-line-no">209</span><span id="line-209">     *  @see ZoneId#of(String,Map)</span>
-<span class="source-line-no">210</span><span id="line-210">     */</span>
-<span class="source-line-no">211</span><span id="line-211">    public static final ZoneId retrieveCachedZoneId( final String id, final Map&lt;String,String&gt; aliases ) throws DateTimeException, ZoneRulesException</span>
-<span class="source-line-no">212</span><span id="line-212">    {</span>
-<span class="source-line-no">213</span><span id="line-213">        final var zoneId = ZoneId.of( requireNonNullArgument( id, "id" ), requireNonNullArgument( aliases, "aliases" ) );</span>
-<span class="source-line-no">214</span><span id="line-214">        final var retValue = replaceByCachedZoneId( zoneId );</span>
-<span class="source-line-no">215</span><span id="line-215"></span>
-<span class="source-line-no">216</span><span id="line-216">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">217</span><span id="line-217">        return retValue;</span>
-<span class="source-line-no">218</span><span id="line-218">    }   //  retrieveCacheZoneId()</span>
-<span class="source-line-no">219</span><span id="line-219"></span>
-<span class="source-line-no">220</span><span id="line-220">    /**</span>
-<span class="source-line-no">221</span><span id="line-221">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
-<span class="source-line-no">222</span><span id="line-222">     *  {@link ZoneId}</span>
-<span class="source-line-no">223</span><span id="line-223">     *  from the given {@code temporal}.}&lt;/p&gt;</span>
-<span class="source-line-no">224</span><span id="line-224">     *</span>
-<span class="source-line-no">225</span><span id="line-225">     *  @param  temporal    The temporal object.</span>
-<span class="source-line-no">226</span><span id="line-226">     *  @return The instance of {@code ZoneId} for the temporal.</span>
-<span class="source-line-no">227</span><span id="line-227">     *  @throws DateTimeException   The given temporal cannot be converted to a</span>
-<span class="source-line-no">228</span><span id="line-228">     *      {@code ZoneId}.</span>
-<span class="source-line-no">229</span><span id="line-229">     *</span>
-<span class="source-line-no">230</span><span id="line-230">     *  @see #retrieveCachedZoneId(String)</span>
-<span class="source-line-no">231</span><span id="line-231">     *  @see ZoneId#from(TemporalAccessor)</span>
-<span class="source-line-no">232</span><span id="line-232">     */</span>
-<span class="source-line-no">233</span><span id="line-233">    public static final ZoneId retrieveCachedZoneId( final TemporalAccessor temporal ) throws DateTimeException</span>
-<span class="source-line-no">234</span><span id="line-234">    {</span>
-<span class="source-line-no">235</span><span id="line-235">        final var zoneId = ZoneId.from( requireNonNullArgument( temporal, "temporal" ) );</span>
-<span class="source-line-no">236</span><span id="line-236">        final var retValue = replaceByCachedZoneId( zoneId );</span>
-<span class="source-line-no">237</span><span id="line-237"></span>
-<span class="source-line-no">238</span><span id="line-238">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">239</span><span id="line-239">        return retValue;</span>
-<span class="source-line-no">240</span><span id="line-240">    }   //  retrieveCachedZoneId()</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">    /**</span>
-<span class="source-line-no">243</span><span id="line-243">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
-<span class="source-line-no">244</span><span id="line-244">     *  {@link ZoneId}</span>
-<span class="source-line-no">245</span><span id="line-245">     *  for the given offset.}&lt;/p&gt;</span>
-<span class="source-line-no">246</span><span id="line-246">     *</span>
-<span class="source-line-no">247</span><span id="line-247">     *  @param  prefix  One of &amp;quot;GMT&amp;quot;, &amp;quot;UTC&amp;quot;, &amp;quot;UT&amp;quot;</span>
-<span class="source-line-no">248</span><span id="line-248">     *      or the empty string.</span>
-<span class="source-line-no">249</span><span id="line-249">     *  @param  offset  The offset.</span>
-<span class="source-line-no">250</span><span id="line-250">     *  @return The instance of {@code ZoneId} for the arguments.</span>
-<span class="source-line-no">251</span><span id="line-251">     *  @throws IllegalArgumentException    The prefix is not one of</span>
-<span class="source-line-no">252</span><span id="line-252">     *      &amp;quot;GMT&amp;quot;, &amp;quot;UTC&amp;quot;, &amp;quot;UT&amp;quot; or the empty</span>
-<span class="source-line-no">253</span><span id="line-253">     *      string.</span>
-<span class="source-line-no">254</span><span id="line-254">     *</span>
-<span class="source-line-no">255</span><span id="line-255">     *  @see #retrieveCachedZoneId(String)</span>
-<span class="source-line-no">256</span><span id="line-256">     *  @see ZoneId#ofOffset(String, ZoneOffset)</span>
-<span class="source-line-no">257</span><span id="line-257">     */</span>
-<span class="source-line-no">258</span><span id="line-258">    public static final ZoneId retrieveCachedZoneId( final String prefix, final ZoneOffset offset ) throws IllegalArgumentException</span>
-<span class="source-line-no">259</span><span id="line-259">    {</span>
-<span class="source-line-no">260</span><span id="line-260">        final var zoneId = ZoneId.ofOffset( requireNonNullArgument( prefix, "prefix" ), requireNonNullArgument( offset, "offset" ) );</span>
-<span class="source-line-no">261</span><span id="line-261">        final var retValue = replaceByCachedZoneId( zoneId );</span>
-<span class="source-line-no">262</span><span id="line-262"></span>
-<span class="source-line-no">263</span><span id="line-263">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">264</span><span id="line-264">        return retValue;</span>
-<span class="source-line-no">265</span><span id="line-265">    }   //  retrieveCachedZoneId()</span>
-<span class="source-line-no">266</span><span id="line-266">}</span>
-<span class="source-line-no">267</span><span id="line-267">//  class DateTimeUtils</span>
-<span class="source-line-no">268</span><span id="line-268"></span>
-<span class="source-line-no">269</span><span id="line-269">/*</span>
-<span class="source-line-no">270</span><span id="line-270"> *  End of File</span>
-<span class="source-line-no">271</span><span id="line-271"> */</span>
+<span class="source-line-no">159</span><span id="line-159">     *  @since 0.25.17</span>
+<span class="source-line-no">160</span><span id="line-160">     */</span>
+<span class="source-line-no">161</span><span id="line-161">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">162</span><span id="line-162">    @SuppressWarnings( "OverlyComplexMethod" )</span>
+<span class="source-line-no">163</span><span id="line-163">    private static final Instant obtainInstant( final Temporal t )</span>
+<span class="source-line-no">164</span><span id="line-164">    {</span>
+<span class="source-line-no">165</span><span id="line-165">        @SuppressWarnings( "SwitchStatementWithTooManyBranches" )</span>
+<span class="source-line-no">166</span><span id="line-166">        final var retValue = switch( t )</span>
+<span class="source-line-no">167</span><span id="line-167">        {</span>
+<span class="source-line-no">168</span><span id="line-168">            case null -&gt; throw new NullArgumentException( "t" );</span>
+<span class="source-line-no">169</span><span id="line-169">            case final LocalTime lt -&gt; lt.atDate( LocalDate.now() ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">170</span><span id="line-170">            case final LocalDate ld -&gt; ld.atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">171</span><span id="line-171">            case final LocalDateTime ldt -&gt; ldt.toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">172</span><span id="line-172">            case final OffsetTime ot -&gt; ot.atDate( LocalDate.now() ).toInstant();</span>
+<span class="source-line-no">173</span><span id="line-173"></span>
+<span class="source-line-no">174</span><span id="line-174">            case final Year y -&gt; y.atDay( 1 ).atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">175</span><span id="line-175">            case final YearMonth ym -&gt; ym.atDay( 1 ).atStartOfDay().toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">176</span><span id="line-176"></span>
+<span class="source-line-no">177</span><span id="line-177">            case final HijrahDate hd -&gt; hd.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">178</span><span id="line-178">            case final JapaneseDate jd -&gt; jd.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">179</span><span id="line-179">            case final MinguoDate md -&gt; md.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">180</span><span id="line-180">            case final ThaiBuddhistDate td -&gt; td.atTime( LocalTime.of( 0,0 ) ).toInstant( ZoneId.systemDefault().getRules().getOffset( Instant.now() ) );</span>
+<span class="source-line-no">181</span><span id="line-181">            default -&gt; Instant.from( t );</span>
+<span class="source-line-no">182</span><span id="line-182">        };</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">185</span><span id="line-185">        return retValue;</span>
+<span class="source-line-no">186</span><span id="line-186">    }   //  obtainInstant()</span>
+<span class="source-line-no">187</span><span id="line-187"></span>
+<span class="source-line-no">188</span><span id="line-188">    /**</span>
+<span class="source-line-no">189</span><span id="line-189">     *  &lt;p&gt;{@summary Checks whether a given value is within the time range</span>
+<span class="source-line-no">190</span><span id="line-190">     *  defined by the start time and the duration.}&lt;/p&gt;</span>
+<span class="source-line-no">191</span><span id="line-191">     *</span>
+<span class="source-line-no">192</span><span id="line-192">     *  @param  &lt;T&gt; The type for {@code arg} and {@code limit}.</span>
+<span class="source-line-no">193</span><span id="line-193">     *  @param  arg The value to check.</span>
+<span class="source-line-no">194</span><span id="line-194">     *  @param  name    The parameter name for {@code arg}.</span>
+<span class="source-line-no">195</span><span id="line-195">     *  @param  start   The start time.</span>
+<span class="source-line-no">196</span><span id="line-196">     *  @param  duration    The duration.</span>
+<span class="source-line-no">197</span><span id="line-197">     *  @return {@code arg} if it is within the defined range.</span>
+<span class="source-line-no">198</span><span id="line-198">     *  @throws IllegalArgumentException    {@code arg} is not within the</span>
+<span class="source-line-no">199</span><span id="line-199">     *      defined range.</span>
+<span class="source-line-no">200</span><span id="line-200">     *  @throws NullArgumentException   {@code arg}, {@code name},</span>
+<span class="source-line-no">201</span><span id="line-201">     *      {@code start}, or {@code duration} is {@null}.</span>
+<span class="source-line-no">202</span><span id="line-202">     *  @throws EmptyArgumentException  {@code name} is the empty string.</span>
+<span class="source-line-no">203</span><span id="line-203">     *  @throws BlankArgumentException  {@code name} is bĺank.</span>
+<span class="source-line-no">204</span><span id="line-204">     *</span>
+<span class="source-line-no">205</span><span id="line-205">     *  @since 0.25.17</span>
+<span class="source-line-no">206</span><span id="line-206">     */</span>
+<span class="source-line-no">207</span><span id="line-207">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">208</span><span id="line-208">    public static final &lt;T extends Temporal&gt; T requireInRangeArgument( final T arg, final String name, final T start, final TemporalAmount duration ) throws IllegalArgumentException</span>
+<span class="source-line-no">209</span><span id="line-209">    {</span>
+<span class="source-line-no">210</span><span id="line-210">        @SuppressWarnings( "unchecked" )</span>
+<span class="source-line-no">211</span><span id="line-211">        final var retValue = (T) requireInRangeArgument( arg, name, requireNonNullArgument( start, "start" ), start.plus( requireNonNullArgument( duration, "duration" ) ) );</span>
+<span class="source-line-no">212</span><span id="line-212"></span>
+<span class="source-line-no">213</span><span id="line-213">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">214</span><span id="line-214">        return retValue;</span>
+<span class="source-line-no">215</span><span id="line-215">    }   //  requireInRangeArgument()</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">    /**</span>
+<span class="source-line-no">218</span><span id="line-218">     *  &lt;p&gt;{@summary Checks whether a given value is within the time range</span>
+<span class="source-line-no">219</span><span id="line-219">     *  defined by the start and the end time.}&lt;/p&gt;</span>
+<span class="source-line-no">220</span><span id="line-220">     *</span>
+<span class="source-line-no">221</span><span id="line-221">     *  @param  &lt;T&gt; The type for {@code arg} and {@code limit}.</span>
+<span class="source-line-no">222</span><span id="line-222">     *  @param  arg The value to check.</span>
+<span class="source-line-no">223</span><span id="line-223">     *  @param  name    The parameter name for {@code arg}.</span>
+<span class="source-line-no">224</span><span id="line-224">     *  @param  start   The start time.</span>
+<span class="source-line-no">225</span><span id="line-225">     *  @param  end The end time.</span>
+<span class="source-line-no">226</span><span id="line-226">     *  @return {@code arg} if it is within the defined range.</span>
+<span class="source-line-no">227</span><span id="line-227">     *  @throws IllegalArgumentException    {@code arg} is not within the</span>
+<span class="source-line-no">228</span><span id="line-228">     *      defined range.</span>
+<span class="source-line-no">229</span><span id="line-229">     *  @throws NullArgumentException   {@code arg}, {@code name},</span>
+<span class="source-line-no">230</span><span id="line-230">     *      {@code start}, or {@code duration} is {@null}.</span>
+<span class="source-line-no">231</span><span id="line-231">     *  @throws EmptyArgumentException  {@code name} is the empty string.</span>
+<span class="source-line-no">232</span><span id="line-232">     *  @throws BlankArgumentException  {@code name} is bĺank.</span>
+<span class="source-line-no">233</span><span id="line-233">     *</span>
+<span class="source-line-no">234</span><span id="line-234">     *  @since 0.25.17</span>
+<span class="source-line-no">235</span><span id="line-235">     */</span>
+<span class="source-line-no">236</span><span id="line-236">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">237</span><span id="line-237">    public static final &lt;T extends Temporal&gt; T requireInRangeArgument( final T arg, final String name, final T start, final T end ) throws IllegalArgumentException</span>
+<span class="source-line-no">238</span><span id="line-238">    {</span>
+<span class="source-line-no">239</span><span id="line-239">        requireNotBlankArgument( name, "name" );</span>
+<span class="source-line-no">240</span><span id="line-240">        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );</span>
+<span class="source-line-no">241</span><span id="line-241">        final var startInstant = obtainInstant( requireNonNullArgument( start, "start" ) );</span>
+<span class="source-line-no">242</span><span id="line-242">        final var endInstant = obtainInstant( requireNonNullArgument( end, "end" ) );</span>
+<span class="source-line-no">243</span><span id="line-243">        if( argInstant.isBefore( startInstant ) ) throw new IllegalArgumentException( """</span>
+<span class="source-line-no">244</span><span id="line-244">            The given value %1$s is before %2$s\</span>
+<span class="source-line-no">245</span><span id="line-245">            """.formatted( arg.toString(), start.toString() ) );</span>
+<span class="source-line-no">246</span><span id="line-246">        if( argInstant.isAfter( endInstant ) ) throw new IllegalArgumentException( """</span>
+<span class="source-line-no">247</span><span id="line-247">            The given value %1$s is after %2$s\</span>
+<span class="source-line-no">248</span><span id="line-248">            """.formatted( arg.toString(), start.toString() ) );</span>
+<span class="source-line-no">249</span><span id="line-249"></span>
+<span class="source-line-no">250</span><span id="line-250">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">251</span><span id="line-251">        return arg;</span>
+<span class="source-line-no">252</span><span id="line-252">    }   //  requireInRangeArgument()</span>
+<span class="source-line-no">253</span><span id="line-253"></span>
+<span class="source-line-no">254</span><span id="line-254">    /**</span>
+<span class="source-line-no">255</span><span id="line-255">     *  &lt;p&gt;{@summary Checks whether a given value is not after the given</span>
+<span class="source-line-no">256</span><span id="line-256">     *  limit.}&lt;/p&gt;</span>
+<span class="source-line-no">257</span><span id="line-257">     *</span>
+<span class="source-line-no">258</span><span id="line-258">     *  @param  &lt;T&gt; The type for {@code arg} and {@code limit}.</span>
+<span class="source-line-no">259</span><span id="line-259">     *  @param  arg The value to check.</span>
+<span class="source-line-no">260</span><span id="line-260">     *  @param  name    The parameter name for {@code arg}.</span>
+<span class="source-line-no">261</span><span id="line-261">     *  @param  limit   The limit.</span>
+<span class="source-line-no">262</span><span id="line-262">     *  @return {@code arg} if it is not after {@code limit}.</span>
+<span class="source-line-no">263</span><span id="line-263">     *  @throws IllegalArgumentException    {@code arg} is after</span>
+<span class="source-line-no">264</span><span id="line-264">     *      {@code limit}.</span>
+<span class="source-line-no">265</span><span id="line-265">     *  @throws NullArgumentException   {@code arg}, {@code name}, or</span>
+<span class="source-line-no">266</span><span id="line-266">     *      {@code limit} is {@null}.</span>
+<span class="source-line-no">267</span><span id="line-267">     *  @throws EmptyArgumentException  {@code name} is the empty string.</span>
+<span class="source-line-no">268</span><span id="line-268">     *  @throws BlankArgumentException  {@code name} is bĺank.</span>
+<span class="source-line-no">269</span><span id="line-269">     *</span>
+<span class="source-line-no">270</span><span id="line-270">     *  @since 0.25.17</span>
+<span class="source-line-no">271</span><span id="line-271">     */</span>
+<span class="source-line-no">272</span><span id="line-272">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">273</span><span id="line-273">    public static final &lt;T extends Temporal&gt; T requireNotAfterArgument( final T arg, final String name, final T limit ) throws IllegalArgumentException</span>
+<span class="source-line-no">274</span><span id="line-274">    {</span>
+<span class="source-line-no">275</span><span id="line-275">        requireNotBlankArgument( name, "name" );</span>
+<span class="source-line-no">276</span><span id="line-276">        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );</span>
+<span class="source-line-no">277</span><span id="line-277">        final var limitInstant = obtainInstant( requireNonNullArgument( limit, "limit" ) );</span>
+<span class="source-line-no">278</span><span id="line-278">        if( argInstant.isAfter( limitInstant ) ) throw new IllegalArgumentException( """</span>
+<span class="source-line-no">279</span><span id="line-279">            The given value %1$s is after %2$s\</span>
+<span class="source-line-no">280</span><span id="line-280">            """.formatted( arg.toString(), limit.toString() ) );</span>
+<span class="source-line-no">281</span><span id="line-281"></span>
+<span class="source-line-no">282</span><span id="line-282">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">283</span><span id="line-283">        return arg;</span>
+<span class="source-line-no">284</span><span id="line-284">    }   //  requireNotBeforeArgument()</span>
+<span class="source-line-no">285</span><span id="line-285"></span>
+<span class="source-line-no">286</span><span id="line-286">    /**</span>
+<span class="source-line-no">287</span><span id="line-287">     *  &lt;p&gt;{@summary Checks whether a given value is not before the given</span>
+<span class="source-line-no">288</span><span id="line-288">     *  limit.}&lt;/p&gt;</span>
+<span class="source-line-no">289</span><span id="line-289">     *</span>
+<span class="source-line-no">290</span><span id="line-290">     *  @param  &lt;T&gt; The type for {@code arg} and {@code limit}.</span>
+<span class="source-line-no">291</span><span id="line-291">     *  @param  arg The value to check.</span>
+<span class="source-line-no">292</span><span id="line-292">     *  @param  name    The parameter name for {@code arg}.</span>
+<span class="source-line-no">293</span><span id="line-293">     *  @param  limit   The limit.</span>
+<span class="source-line-no">294</span><span id="line-294">     *  @return {@code arg} if it is not before {@code limit}.</span>
+<span class="source-line-no">295</span><span id="line-295">     *  @throws IllegalArgumentException    {@code arg} is before</span>
+<span class="source-line-no">296</span><span id="line-296">     *      {@code limit}.</span>
+<span class="source-line-no">297</span><span id="line-297">     *  @throws NullArgumentException   {@code arg}, {@code name}, or</span>
+<span class="source-line-no">298</span><span id="line-298">     *      {@code limit} is {@null}.</span>
+<span class="source-line-no">299</span><span id="line-299">     *  @throws EmptyArgumentException  {@code name} is the empty string.</span>
+<span class="source-line-no">300</span><span id="line-300">     *  @throws BlankArgumentException  {@code name} is bĺank.</span>
+<span class="source-line-no">301</span><span id="line-301">     *</span>
+<span class="source-line-no">302</span><span id="line-302">     *  @since 0.25.17</span>
+<span class="source-line-no">303</span><span id="line-303">     */</span>
+<span class="source-line-no">304</span><span id="line-304">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">305</span><span id="line-305">    public static final &lt;T extends Temporal&gt; T requireNotBeforeArgument( final T arg, final String name, final T limit ) throws IllegalArgumentException</span>
+<span class="source-line-no">306</span><span id="line-306">    {</span>
+<span class="source-line-no">307</span><span id="line-307">        requireNotBlankArgument( name, "name" );</span>
+<span class="source-line-no">308</span><span id="line-308">        final var argInstant = obtainInstant( requireNonNullArgument( arg, "arg" ) );</span>
+<span class="source-line-no">309</span><span id="line-309">        final var limitInstant = obtainInstant( requireNonNullArgument( limit, "limit" ) );</span>
+<span class="source-line-no">310</span><span id="line-310">        if( argInstant.isBefore( limitInstant ) ) throw new IllegalArgumentException( """</span>
+<span class="source-line-no">311</span><span id="line-311">            The given value %1$s is before %2$s\</span>
+<span class="source-line-no">312</span><span id="line-312">            """.formatted( arg.toString(), limit.toString() ) );</span>
+<span class="source-line-no">313</span><span id="line-313"></span>
+<span class="source-line-no">314</span><span id="line-314">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">315</span><span id="line-315">        return arg;</span>
+<span class="source-line-no">316</span><span id="line-316">    }   //  requireNotBeforeArgument()</span>
+<span class="source-line-no">317</span><span id="line-317"></span>
+<span class="source-line-no">318</span><span id="line-318">    /**</span>
+<span class="source-line-no">319</span><span id="line-319">     *  &lt;p&gt;{@summary Replaces the given instance of</span>
+<span class="source-line-no">320</span><span id="line-320">     *  {@link ZoneId}</span>
+<span class="source-line-no">321</span><span id="line-321">     *  by one from the cache.}&lt;/p&gt;</span>
+<span class="source-line-no">322</span><span id="line-322">     *</span>
+<span class="source-line-no">323</span><span id="line-323">     *  @param  zoneId  The instance of {@code ZoneId} that needs to be</span>
+<span class="source-line-no">324</span><span id="line-324">     *      replaced.</span>
+<span class="source-line-no">325</span><span id="line-325">     *  @return The instance of {@code ZoneId} from the cache; this may be the</span>
+<span class="source-line-no">326</span><span id="line-326">     *      same as the argument in case the zone id was not yet in the cache.</span>
+<span class="source-line-no">327</span><span id="line-327">     *</span>
+<span class="source-line-no">328</span><span id="line-328">     *  @see #retrieveCachedZoneId(String)</span>
+<span class="source-line-no">329</span><span id="line-329">     */</span>
+<span class="source-line-no">330</span><span id="line-330">    public static final ZoneId replaceByCachedZoneId( final ZoneId zoneId )</span>
+<span class="source-line-no">331</span><span id="line-331">    {</span>
+<span class="source-line-no">332</span><span id="line-332">        final ZoneId retValue;</span>
+<span class="source-line-no">333</span><span id="line-333">        synchronized( m_ZoneIdCache )</span>
+<span class="source-line-no">334</span><span id="line-334">        {</span>
+<span class="source-line-no">335</span><span id="line-335">            retValue = m_ZoneIdCache.computeIfAbsent( requireNonNullArgument( zoneId, "zoneId" ).getId(), _ -&gt; zoneId );</span>
+<span class="source-line-no">336</span><span id="line-336">        }</span>
+<span class="source-line-no">337</span><span id="line-337"></span>
+<span class="source-line-no">338</span><span id="line-338">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">339</span><span id="line-339">        return retValue;</span>
+<span class="source-line-no">340</span><span id="line-340">    }   //  replaceByCachedZoneId()</span>
+<span class="source-line-no">341</span><span id="line-341"></span>
+<span class="source-line-no">342</span><span id="line-342">    /**</span>
+<span class="source-line-no">343</span><span id="line-343">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
+<span class="source-line-no">344</span><span id="line-344">     *  {@link ZoneId}.}&lt;/p&gt;</span>
+<span class="source-line-no">345</span><span id="line-345">     *</span>
+<span class="source-line-no">346</span><span id="line-346">     *  &lt;p&gt;Usually, each call to</span>
+<span class="source-line-no">347</span><span id="line-347">     *  {@link ZoneId#of(String)}</span>
+<span class="source-line-no">348</span><span id="line-348">     *  returns a new instance, even if the argument remains the same. This</span>
+<span class="source-line-no">349</span><span id="line-349">     *  means that it cannot be assumed that&lt;/p&gt;</span>
+<span class="source-line-no">350</span><span id="line-350">     *  &lt;div class="source-container"&gt;&lt;pre&gt;ZoneId.of( "UTC" ) == ZoneId.of( "UTC" )&lt;/pre&gt;&lt;/div&gt;</span>
+<span class="source-line-no">351</span><span id="line-351">     *  &lt;p&gt;returns {@true} (although it cannot be excluded either).&lt;/p&gt;</span>
+<span class="source-line-no">352</span><span id="line-352">     *  &lt;p&gt;If an application uses {@code ZoneId}s a lot, this could cause</span>
+<span class="source-line-no">353</span><span id="line-353">     *  significant memory pressure, so it would make sense to cache them.&lt;/p&gt;</span>
+<span class="source-line-no">354</span><span id="line-354">     *  &lt;p&gt;This is safe because the instances of {@code ZoneId} are immutable</span>
+<span class="source-line-no">355</span><span id="line-355">     *  (the documentation says, they should be treated as</span>
+<span class="source-line-no">356</span><span id="line-356">     *  &lt;i&gt;ValueBased&lt;/i&gt;).&lt;/p&gt;</span>
+<span class="source-line-no">357</span><span id="line-357">     *  &lt;p&gt;As the number of distinct timezones is limited, there is no</span>
+<span class="source-line-no">358</span><span id="line-358">     *  housekeeping for the cache itself.&lt;/p&gt;</span>
+<span class="source-line-no">359</span><span id="line-359">     *</span>
+<span class="source-line-no">360</span><span id="line-360">     *  @note The id strings are case-sensitive!</span>
+<span class="source-line-no">361</span><span id="line-361">     *</span>
+<span class="source-line-no">362</span><span id="line-362">     *  @param  id  The id for the time zone.</span>
+<span class="source-line-no">363</span><span id="line-363">     *  @return The instance of {@code ZoneId} for the given id.</span>
+<span class="source-line-no">364</span><span id="line-364">     *  @throws DateTimeException   The given id has an invalid format.</span>
+<span class="source-line-no">365</span><span id="line-365">     *  @throws ZoneRulesException  The given id is a region id that cannot be</span>
+<span class="source-line-no">366</span><span id="line-366">     *      found.</span>
+<span class="source-line-no">367</span><span id="line-367">     *</span>
+<span class="source-line-no">368</span><span id="line-368">     *  @see &lt;a href="https://stackoverflow.com/a/77660700/1554195"&gt;stackoverflow: &amp;quot;Many instances of java.time.ZoneRegion in Java heap&amp;quot;&lt;/a&gt;</span>
+<span class="source-line-no">369</span><span id="line-369">     */</span>
+<span class="source-line-no">370</span><span id="line-370">    public static final ZoneId retrieveCachedZoneId( final String id ) throws DateTimeException, ZoneRulesException</span>
+<span class="source-line-no">371</span><span id="line-371">    {</span>
+<span class="source-line-no">372</span><span id="line-372">        final ZoneId retValue;</span>
+<span class="source-line-no">373</span><span id="line-373">        synchronized( m_ZoneIdCache )</span>
+<span class="source-line-no">374</span><span id="line-374">        {</span>
+<span class="source-line-no">375</span><span id="line-375">            retValue = m_ZoneIdCache.computeIfAbsent( requireNotBlankArgument( id, "id" ), ZoneId::of );</span>
+<span class="source-line-no">376</span><span id="line-376">        }</span>
+<span class="source-line-no">377</span><span id="line-377"></span>
+<span class="source-line-no">378</span><span id="line-378">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">379</span><span id="line-379">        return retValue;</span>
+<span class="source-line-no">380</span><span id="line-380">    }   //  retrievedCachedZoneId()</span>
+<span class="source-line-no">381</span><span id="line-381"></span>
+<span class="source-line-no">382</span><span id="line-382">    /**</span>
+<span class="source-line-no">383</span><span id="line-383">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
+<span class="source-line-no">384</span><span id="line-384">     *  {@link ZoneId}</span>
+<span class="source-line-no">385</span><span id="line-385">     *  using a map of aliases.}&lt;/p&gt;</span>
+<span class="source-line-no">386</span><span id="line-386">     *</span>
+<span class="source-line-no">387</span><span id="line-387">     *  @param  id  The id for the time zone.</span>
+<span class="source-line-no">388</span><span id="line-388">     *  @param  aliases A map of alias zone ids (typically abbreviations) to</span>
+<span class="source-line-no">389</span><span id="line-389">     *      real zone ids.</span>
+<span class="source-line-no">390</span><span id="line-390">     *  @return The instance of {@code ZoneId} for the given id.</span>
+<span class="source-line-no">391</span><span id="line-391">     *  @throws DateTimeException   The given id has an invalid format.</span>
+<span class="source-line-no">392</span><span id="line-392">     *  @throws ZoneRulesException  The given id is a region id that cannot be</span>
+<span class="source-line-no">393</span><span id="line-393">     *      found.</span>
+<span class="source-line-no">394</span><span id="line-394">     *</span>
+<span class="source-line-no">395</span><span id="line-395">     *  @see #retrieveCachedZoneId(String)</span>
+<span class="source-line-no">396</span><span id="line-396">     *  @see ZoneId#of(String,Map)</span>
+<span class="source-line-no">397</span><span id="line-397">     */</span>
+<span class="source-line-no">398</span><span id="line-398">    public static final ZoneId retrieveCachedZoneId( final String id, final Map&lt;String,String&gt; aliases ) throws DateTimeException, ZoneRulesException</span>
+<span class="source-line-no">399</span><span id="line-399">    {</span>
+<span class="source-line-no">400</span><span id="line-400">        final var zoneId = ZoneId.of( requireNonNullArgument( id, "id" ), requireNonNullArgument( aliases, "aliases" ) );</span>
+<span class="source-line-no">401</span><span id="line-401">        final var retValue = replaceByCachedZoneId( zoneId );</span>
+<span class="source-line-no">402</span><span id="line-402"></span>
+<span class="source-line-no">403</span><span id="line-403">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">404</span><span id="line-404">        return retValue;</span>
+<span class="source-line-no">405</span><span id="line-405">    }   //  retrieveCacheZoneId()</span>
+<span class="source-line-no">406</span><span id="line-406"></span>
+<span class="source-line-no">407</span><span id="line-407">    /**</span>
+<span class="source-line-no">408</span><span id="line-408">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
+<span class="source-line-no">409</span><span id="line-409">     *  {@link ZoneId}</span>
+<span class="source-line-no">410</span><span id="line-410">     *  from the given {@code temporal}.}&lt;/p&gt;</span>
+<span class="source-line-no">411</span><span id="line-411">     *</span>
+<span class="source-line-no">412</span><span id="line-412">     *  @param  temporal    The temporal object.</span>
+<span class="source-line-no">413</span><span id="line-413">     *  @return The instance of {@code ZoneId} for the temporal.</span>
+<span class="source-line-no">414</span><span id="line-414">     *  @throws DateTimeException   The given temporal cannot be converted to a</span>
+<span class="source-line-no">415</span><span id="line-415">     *      {@code ZoneId}.</span>
+<span class="source-line-no">416</span><span id="line-416">     *</span>
+<span class="source-line-no">417</span><span id="line-417">     *  @see #retrieveCachedZoneId(String)</span>
+<span class="source-line-no">418</span><span id="line-418">     *  @see ZoneId#from(TemporalAccessor)</span>
+<span class="source-line-no">419</span><span id="line-419">     */</span>
+<span class="source-line-no">420</span><span id="line-420">    public static final ZoneId retrieveCachedZoneId( final TemporalAccessor temporal ) throws DateTimeException</span>
+<span class="source-line-no">421</span><span id="line-421">    {</span>
+<span class="source-line-no">422</span><span id="line-422">        final var zoneId = ZoneId.from( requireNonNullArgument( temporal, "temporal" ) );</span>
+<span class="source-line-no">423</span><span id="line-423">        final var retValue = replaceByCachedZoneId( zoneId );</span>
+<span class="source-line-no">424</span><span id="line-424"></span>
+<span class="source-line-no">425</span><span id="line-425">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">426</span><span id="line-426">        return retValue;</span>
+<span class="source-line-no">427</span><span id="line-427">    }   //  retrieveCachedZoneId()</span>
+<span class="source-line-no">428</span><span id="line-428"></span>
+<span class="source-line-no">429</span><span id="line-429">    /**</span>
+<span class="source-line-no">430</span><span id="line-430">     *  &lt;p&gt;{@summary Retrieves a cached instance of</span>
+<span class="source-line-no">431</span><span id="line-431">     *  {@link ZoneId}</span>
+<span class="source-line-no">432</span><span id="line-432">     *  for the given offset.}&lt;/p&gt;</span>
+<span class="source-line-no">433</span><span id="line-433">     *</span>
+<span class="source-line-no">434</span><span id="line-434">     *  @param  prefix  One of &amp;quot;GMT&amp;quot;, &amp;quot;UTC&amp;quot;, &amp;quot;UT&amp;quot;</span>
+<span class="source-line-no">435</span><span id="line-435">     *      or the empty string.</span>
+<span class="source-line-no">436</span><span id="line-436">     *  @param  offset  The offset.</span>
+<span class="source-line-no">437</span><span id="line-437">     *  @return The instance of {@code ZoneId} for the arguments.</span>
+<span class="source-line-no">438</span><span id="line-438">     *  @throws IllegalArgumentException    The prefix is not one of</span>
+<span class="source-line-no">439</span><span id="line-439">     *      &amp;quot;GMT&amp;quot;, &amp;quot;UTC&amp;quot;, &amp;quot;UT&amp;quot; or the empty</span>
+<span class="source-line-no">440</span><span id="line-440">     *      string.</span>
+<span class="source-line-no">441</span><span id="line-441">     *</span>
+<span class="source-line-no">442</span><span id="line-442">     *  @see #retrieveCachedZoneId(String)</span>
+<span class="source-line-no">443</span><span id="line-443">     *  @see ZoneId#ofOffset(String, ZoneOffset)</span>
+<span class="source-line-no">444</span><span id="line-444">     */</span>
+<span class="source-line-no">445</span><span id="line-445">    public static final ZoneId retrieveCachedZoneId( final String prefix, final ZoneOffset offset ) throws IllegalArgumentException</span>
+<span class="source-line-no">446</span><span id="line-446">    {</span>
+<span class="source-line-no">447</span><span id="line-447">        final var zoneId = ZoneId.ofOffset( requireNonNullArgument( prefix, "prefix" ), requireNonNullArgument( offset, "offset" ) );</span>
+<span class="source-line-no">448</span><span id="line-448">        final var retValue = replaceByCachedZoneId( zoneId );</span>
+<span class="source-line-no">449</span><span id="line-449"></span>
+<span class="source-line-no">450</span><span id="line-450">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">451</span><span id="line-451">        return retValue;</span>
+<span class="source-line-no">452</span><span id="line-452">    }   //  retrieveCachedZoneId()</span>
+<span class="source-line-no">453</span><span id="line-453"></span>
+<span class="source-line-no">454</span><span id="line-454">    /**</span>
+<span class="source-line-no">455</span><span id="line-455">     *  &lt;p&gt;{@summary Translates a</span>
+<span class="source-line-no">456</span><span id="line-456">     *  {@link Period}</span>
+<span class="source-line-no">457</span><span id="line-457">     *  instance to a</span>
+<span class="source-line-no">458</span><span id="line-458">     *  {@link Duration}</span>
+<span class="source-line-no">459</span><span id="line-459">     *  instance.}&lt;/p&gt;</span>
+<span class="source-line-no">460</span><span id="line-460">     *</span>
+<span class="source-line-no">461</span><span id="line-461">     *  @param  period  The period to translate.</span>
+<span class="source-line-no">462</span><span id="line-462">     *  @return The resulting duration.</span>
+<span class="source-line-no">463</span><span id="line-463">     *</span>
+<span class="source-line-no">464</span><span id="line-464">     *  @since 0.25.17</span>
+<span class="source-line-no">465</span><span id="line-465">     */</span>
+<span class="source-line-no">466</span><span id="line-466">    @API( status = STABLE, since = "0.25.17" )</span>
+<span class="source-line-no">467</span><span id="line-467">    public static final Duration translatePeriodToDuration( final Period period )</span>
+<span class="source-line-no">468</span><span id="line-468">    {</span>
+<span class="source-line-no">469</span><span id="line-469">        final var months = requireNonNullArgument( period, "period" ).toTotalMonths();</span>
+<span class="source-line-no">470</span><span id="line-470">        final var days = months * ChronoUnit.MONTHS.getDuration().getSeconds() / ChronoUnit.DAYS.getDuration().getSeconds() + (long) period.getDays();</span>
+<span class="source-line-no">471</span><span id="line-471">        final var retValue = Duration.ofDays( days );</span>
+<span class="source-line-no">472</span><span id="line-472"></span>
+<span class="source-line-no">473</span><span id="line-473">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">474</span><span id="line-474">        return retValue;</span>
+<span class="source-line-no">475</span><span id="line-475">    }   //  translatePeriodToDuration()</span>
+<span class="source-line-no">476</span><span id="line-476">}</span>
+<span class="source-line-no">477</span><span id="line-477">//  class DateTimeUtils</span>
+<span class="source-line-no">478</span><span id="line-478"></span>
+<span class="source-line-no">479</span><span id="line-479">/*</span>
+<span class="source-line-no">480</span><span id="line-480"> *  End of File</span>
+<span class="source-line-no">481</span><span id="line-481"> */</span>
 
 
 

@@ -39,7 +39,7 @@ import org.tquadrat.foundation.lang.AutoLock;
  *  <p>This implementation is not synchronised, but thread-safe.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Stack.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: Stack.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.5
  *
  *  @param  <T> The type for the stack entries.
@@ -49,7 +49,7 @@ import org.tquadrat.foundation.lang.AutoLock;
  *  @see    java.util.Stack
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Stack.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Stack.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class Stack<T>
 {
@@ -65,12 +65,12 @@ public final class Stack<T>
      *      {@code <T>} that is inherited from the surrounding class.
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Stack.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @version $Id: Stack.java 1303 2026-11-24 01:38:28Z tquadrat $
      *  @since 0.0.5
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: Stack.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Stack.java 1303 2026-11-24 01:38:28Z tquadrat $" )
     @API( status = INTERNAL, since = "0.0.5" )
     private final class Entry
     {

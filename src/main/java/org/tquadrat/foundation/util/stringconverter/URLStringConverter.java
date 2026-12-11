@@ -54,12 +54,12 @@ import org.tquadrat.foundation.lang.StringConverter;
  *  instead.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: URLStringConverter.java 1157 2025-12-31 14:05:44Z tquadrat $
+ *  @version $Id: URLStringConverter.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.6
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: URLStringConverter.java 1157 2025-12-31 14:05:44Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: URLStringConverter.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.6" )
 public sealed class URLStringConverter implements StringConverter<URL>
     permits EncodedURLStringConverter

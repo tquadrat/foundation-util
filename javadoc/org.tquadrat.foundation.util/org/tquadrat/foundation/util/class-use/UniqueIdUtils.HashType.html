@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -80,7 +80,8 @@ library.</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="../UniqueIdUtils.HashType.html" class="type-name-link" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Two different hash types are used for name-based UUIDs.</div>
+<div class="block">Two different hash types are used for name-based
+UUIDs.</div>
 </div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.util</a> that return <a href="../UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a></span></div>
@@ -109,37 +110,25 @@ the order they are declared.</div>
 <div class="col-second even-row-color"><span class="type-name-label">UniqueIdUtils.</span><code><a href="../UniqueIdUtils.html#nameUUIDFromBytes(byte%5B%5D,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromBytes</a><wbr>(byte[]&nbsp;name,
  <a href="../UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Static factory to retrieve a type&nbsp;3 (name based, MD5 hashed) or a
-type&nbsp;5 (name based, SHA hashed) UUID based on the specified byte
-array.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block">Static factory to retrieve a type&nbsp;3 (name based,
+MD5 hashed) or a type&nbsp;5 (name based, SHA hashed) UUID based on the
+specified byte array.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">UniqueIdUtils.</span><code><a href="../UniqueIdUtils.html#nameUUIDFromString(java.lang.CharSequence,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="../UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String.<br>
-<br>This method will always return the same output if the input is the
-same.<br>
-<br>The provided name should be prepended with the UUID for a
-designated name space, although this is neither enforced nor checked by
-this method.</div>
+<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">UniqueIdUtils.</span><code><a href="../UniqueIdUtils.html#nameUUIDFromString(java.util.UUID,java.lang.CharSequence,org.tquadrat.foundation.util.UniqueIdUtils.HashType)" class="member-name-link">nameUUIDFromString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;namespace,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;name,
  <a href="../UniqueIdUtils.HashType.html" title="enum class in org.tquadrat.foundation.util">UniqueIdUtils.HashType</a>&nbsp;hashType)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-the provided hash type) UUID from the given String, using the
-provided namespace UUID as the prefix.<br>
-<br>This method will always return the same output if the input is the
-same.</div>
+<div class="block">Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+depending on the provided hash type) UUID from the given String, using
+the provided namespace UUID as the prefix.</div>
 </div>
 </div>
 </section>

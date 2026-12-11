@@ -41,10 +41,10 @@ import org.tquadrat.foundation.util.StringUtils;
  *  {@link StringUtils}
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestBreakText.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestBreakText.java 1303 2026-11-24 01:38:28Z tquadrat $
  */
 @SuppressWarnings( "MisorderedAssertEqualsArguments" )
-@ClassVersion( sourceVersion = "$Id: TestBreakText.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestBreakText.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.stringutils.TestBreakText" )
 public class TestBreakText extends TestBaseClass
 {

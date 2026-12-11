@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2025 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -28,18 +28,21 @@ import org.tquadrat.foundation.annotation.NotRecord;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Comparator}
- *  that compares object instances based on their String representation.
+ *  that compares object instances based on their String representation.}</p>
  *
  *  @param  <T> The type of the objects to compare.
  *
- *  @version $Id: StringBasedComparator.java 1151 2025-10-01 21:32:15Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: StringBasedComparator.java 1307 2026-11-27 09:50:49Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
+ *
+ *  @see Object#toString()
+ *  @see StringConverter
  */
-@ClassVersion( sourceVersion = "$Id: StringBasedComparator.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: StringBasedComparator.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 @NotRecord
 public class StringBasedComparator<T> implements Comparator<T>
@@ -48,9 +51,9 @@ public class StringBasedComparator<T> implements Comparator<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The instance of
+     *  <p>{@summary The instance of
      *  {@link StringConverter}
-     *  that is used to translate the object instances to Strings.
+     *  that is used to translate the object instances to Strings.}</p>
      */
     private final StringConverter<T> m_StringConverter;
 
@@ -58,7 +61,7 @@ public class StringBasedComparator<T> implements Comparator<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code StringBasedComparator}.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  stringConverter The instance of
      *      {@link StringConverter}

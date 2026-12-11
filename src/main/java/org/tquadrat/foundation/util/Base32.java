@@ -47,13 +47,13 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @thanks Douglas Crockford - douglas@crockford.com
- *  @version $Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $
+ *  @version $Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"JavadocLinkAsPlainText", "MagicNumber"} )
-@ClassVersion( sourceVersion = "$Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 @UtilityClass
 public final class Base32
@@ -68,12 +68,12 @@ public final class Base32
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
      *  @thanks Douglas Crockford - douglas@crockford.com
-     *  @version $Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $
+     *  @version $Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $
      *  @since 0.1.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $" )
     @API( status = STABLE, since = "0.1.0" )
     public static final class Decoder
     {
@@ -244,12 +244,12 @@ public final class Base32
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
      *  @thanks Douglas Crockford - douglas@crockford.com
-     *  @version $Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $
+     *  @version $Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $
      *  @since 0.1.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: Base32.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Base32.java 1303 2026-11-24 01:38:28Z tquadrat $" )
     @API( status = STABLE, since = "0.1.0" )
     public static final class Encoder
     {

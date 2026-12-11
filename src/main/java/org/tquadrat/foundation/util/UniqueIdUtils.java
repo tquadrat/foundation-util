@@ -146,8 +146,8 @@ import org.tquadrat.foundation.lang.AutoLock;
  *       0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8
  *   };</pre></div>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: UniqueIdUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $
  *  @since 0.0.5
  *
  *  @see UUID#nameUUIDFromBytes(byte[])
@@ -157,7 +157,7 @@ import org.tquadrat.foundation.lang.AutoLock;
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: UniqueIdUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 @UtilityClass
 public final class UniqueIdUtils
@@ -166,19 +166,20 @@ public final class UniqueIdUtils
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  Two different hash types are used for name-based UUIDs.
+     *  <p>{@summary Two different hash types are used for name-based
+     *  UUIDs.}</p>
      *
      *   @UMLGraph.link
      */
     public static enum HashType
     {
         /**
-         *  UUIDs of type 3 are using MD5 hashes.
+         *  <p>{@summary UUIDs of type 3 are using MD5 hashes.}</p>
          */
         HASH_MD5,
 
         /**
-         *  UUIDs of type 5 are using SHA-1 hashes.
+         *  <p>{@summary UUIDs of type 5 are using SHA-1 hashes.}</p>
          */
         HASH_SHA
     }
@@ -188,12 +189,13 @@ public final class UniqueIdUtils
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The bit mask used for the conversion from and to a number.
+     *  <p>{@summary The bit mask used for the conversion from and to a
+     *  number.}</p>
      */
     private static final BigInteger BIT_MASK = BigInteger.valueOf( 0xFFFFFFFFFFFFFFFFL );
 
     /**
-     *  Divisor for the calculation of the timestamp.
+     *  <p>{@summary Divisor for the calculation of the timestamp.}</p>
      */
     private static final BigInteger ONE_HUNDRED = BigInteger.valueOf( 100 );
 
@@ -214,7 +216,7 @@ public final class UniqueIdUtils
     public static final String PROPERTY_USE_PSEUDO_NODE_ID = "org.tquadrat.foundation.util.UniqueIdUtils.UsePseudoNodeId";
 
     /**
-     *  The character count for a {@link UUID}: {@value}.
+     *  <p>{@summary The character count for a {@link UUID}: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final int UUID_Size = 36;
@@ -223,17 +225,17 @@ public final class UniqueIdUtils
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The clock sequence.
+     *  <p>{@summary The clock sequence.}</p>
      */
     private static volatile long m_ClockSeq = Long.MIN_VALUE;
 
     /**
-     *  The last time when a clock sequence was requested.
+     *  <p>{@summary The last time when a clock sequence was requested.}</p>
      */
     private static volatile long m_LastClockSeqRequest = 0L;
 
     /**
-     *  The counter for version 7 UUIDs.
+     *  <p>{@summary The counter for version 7 UUIDs.}</p>
      */
     private static final AtomicInteger m_UUID7Counter = new AtomicInteger( getRandom().nextInt() );
 
@@ -241,36 +243,7 @@ public final class UniqueIdUtils
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  <p>{@summary The digits that are used for an XML safe UUID.} The first
-     *  array holds the original digits, the second array those for the XML
-     *  id.</p>
-     */
-    @API( status = INTERNAL, since = "0.3.0" )
-    private static final char [][] m_UUIDXMLDigits;
-
-    static
-    {
-        final var fromXML = "-0123456789ABCDEFGHIJKL".toCharArray();
-        @SuppressWarnings( "SpellCheckingInspection" )
-        final var toXML = "XABCDEFGHJKLMNPRSTUVWYZ".toCharArray();
-        m_UUIDXMLDigits = new char[2][fromXML.length];
-        m_UUIDXMLDigits [0] = fromXML;
-        m_UUIDXMLDigits [1] = toXML;
-    }
-
-        /*--------------*\
-    ====** Constructors **=====================================================
-        \*--------------*/
-    /**
-     *  No instance of this class is allowed!
-     */
-    private UniqueIdUtils() { throw new PrivateConstructorForStaticClassCalledError( UniqueIdUtils.class ); }
-
-        /*------------------------*\
-    ====** Static Initialisations **===========================================
-        \*------------------------*/
-    /**
-     *  The guard for the clock sequence.
+     *  <p>{@summary The guard for the clock sequence.}</p>
      */
     private static final AutoLock m_ClockSeqGuard;
 
@@ -317,8 +290,26 @@ public final class UniqueIdUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final UUID UUID_NIL;
 
+    /**
+     *  <p>{@summary The digits that are used for an XML safe UUID.} The first
+     *  array holds the original digits, the second array those for the XML
+     *  id.</p>
+     *
+     *  @see #toXMLId(UUID)
+     */
+    @API( status = INTERNAL, since = "0.3.0" )
+    private static final char [][] m_UUIDXMLDigits;
+
     static
     {
+        //---* The XML replacements *------------------------------------------
+        final var fromXML = "-0123456789ABCDEFGHIJKL".toCharArray();
+        @SuppressWarnings( "SpellCheckingInspection" )
+        final var toXML = "XABCDEFGHJKLMNPRSTUVWYZ".toCharArray();
+        m_UUIDXMLDigits = new char[2][fromXML.length];
+        m_UUIDXMLDigits [0] = fromXML;
+        m_UUIDXMLDigits [1] = toXML;
+
         //---* Create the locks *----------------------------------------------
         m_ClockSeqGuard = AutoLock.of();
 
@@ -352,13 +343,21 @@ public final class UniqueIdUtils
         UUID_MAX = new UUID( 0xFFFFFFFFFFFFFFFFL, 0xFFFFFFFFFFFFFFFFL );
     }
 
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@noInstance}}</p>
+     */
+    private UniqueIdUtils() { throw new PrivateConstructorForStaticClassCalledError( UniqueIdUtils.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Converts an XML safe id that was created through
+     *  <p>{@summary Converts an XML safe id that was created through
      *  {@link #toXMLId(UUID)}
-     *  back to a UUID.
+     *  back to a UUID.}</p>
      *
      *  @param  input   The XML safe id.
      *  @return The UUID.
@@ -429,7 +428,8 @@ public final class UniqueIdUtils
     }   // getClockSequence()
 
     /**
-     *  Returns the UUID for the namespace with the given name.
+     *  <p>{@summary Returns the UUID for the namespace with the given
+     *  name.}</p>
      *
      *  @param  key The name of the namespace.
      *  @return The UUID for the namespace, or {@null} if that namespace
@@ -439,7 +439,7 @@ public final class UniqueIdUtils
     public static final UUID getNamespaceUUID( final String key ) { return m_Namespaces.get( requireNotEmptyArgument( key, "key" ) ); }
 
     /**
-     *  Returns the names of the known UUID namespaces.
+     *  <p>{@summary Returns the names of the known UUID namespaces.}</p>
      *
      *  @return The names of the namespaces.
      */
@@ -454,14 +454,14 @@ public final class UniqueIdUtils
     }   //  listNamespaces()
 
     /**
-     *  Static factory to retrieve a type&nbsp;3 (name based, MD5 hashed) or a
-     *  type&nbsp;5 (name based, SHA hashed) UUID based on the specified byte
-     *  array.<br>
-     *  <br>This method will always return the same output if the input is the
-     *  same.<br>
-     *  <br>The provided name should be prepended with the UUID for a
-     *  designated name space, although this is neither enforced nor checked by
-     *  this method.
+     *  <p>{@summary Static factory to retrieve a type&nbsp;3 (name based,
+     *  MD5 hashed) or a type&nbsp;5 (name based, SHA hashed) UUID based on the
+     *  specified byte array.}</p>
+     *  <p>This method will always return the same output if the input is the
+     *  same.</p>
+     *  <p>The provided name should be prepended with the UUID for a designated
+     *  name space, although this is neither enforced nor checked by this
+     *  method.</p>
      *
      *  @param  name    A byte array to be used to construct a UUID.
      *  @param  hashType    The hash type to use.
@@ -503,13 +503,13 @@ public final class UniqueIdUtils
     }   //  nameUUIDFromBytes()
 
     /**
-     *  Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-     *  the provided hash type) UUID from the given String.<br>
-     *  <br>This method will always return the same output if the input is the
-     *  same.<br>
-     *  <br>The provided name should be prepended with the UUID for a
-     *  designated name space, although this is neither enforced nor checked by
-     *  this method.
+     *  <p>{@summary Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+     *  depending on the provided hash type) UUID from the given String.}</p>
+     *  <p>This method will always return the same output if the input is the
+     *  same.</P>
+     *  <p>The provided name should be prepended with the UUID for a designated
+     *  name space, although this is neither enforced nor checked by this
+     *  method.</p>
      *
      *  @param  name    The name base for the UUID.
      *  @param  hashType    The hash type to use.
@@ -531,11 +531,11 @@ public final class UniqueIdUtils
     }   // nameUUIDFromString()
 
     /**
-     *  Creates a name-based (version type&nbsp;3 or type&nbsp;5, depending on
-     *  the provided hash type) UUID from the given String, using the
-     *  provided namespace UUID as the prefix.<br>
-     *  <br>This method will always return the same output if the input is the
-     *  same.
+     *  <p>{@summary Creates a name-based (version type&nbsp;3 or type&nbsp;5,
+     *  depending on the provided hash type) UUID from the given String, using
+     *  the provided namespace UUID as the prefix.}</p>
+     *  <p>This method will always return the same output if the input is the
+     *  same.</p>
      *
      *  @param  namespace   The UUID for the namespace.
      *  @param  hashType    The hash type to use.
@@ -557,11 +557,11 @@ public final class UniqueIdUtils
     }   // nameUUIDFromString()
 
     /**
-     *  Static factory to retrieve a type 4 (pseudo randomly generated) UUID.
-     *  The UUID is generated using a cryptographically strong pseudo random
-     *  number generator.<br>
-     *  <br>This is a wrapper for the method with the same name from
-     *  {@link UUID}.
+     *  <p>{@summary Static factory to retrieve a type 4 (pseudo randomly
+     *  generated) UUID.} The UUID is generated using a cryptographically
+     *  strong pseudo random number generator.</p>
+     *  <p>This is a wrapper for the method with the same name from
+     *  {@link UUID}.</p>
      *
      *  @return A randomly generated UUID.
      *
@@ -605,7 +605,8 @@ public final class UniqueIdUtils
     }   // sequenceUUID()
 
     /**
-     *  Creates a time-based (version type 1) UUID, using the given node id.
+     *  <p>{@summary Creates a time-based (version type 1) UUID, using the
+     *  given node id.}</p>
      *
      *  @param  nodeId  The node id; only the lower 48 bit from this value are
      *      used for the UUID.
@@ -635,7 +636,8 @@ public final class UniqueIdUtils
     }   // timebasedUUID()
 
     /**
-     *  Creates a time-based (version type 1) UUID using the internal node id.
+     *  <p>{@summary Creates a time-based (version type 1) UUID using the
+     *  internal node id.}</p>
      *
      *  @return The UUID.
      *
@@ -653,7 +655,8 @@ public final class UniqueIdUtils
     }   // timebasedUUID()
 
     /**
-     *  Creates a time-based (version type 1) UUID from a dummy node id.
+     *  <p>{@summary Creates a time-based (version type 1) UUID from a dummy
+     *  node id.}</p>
      *
      *  @return The UUID.
      */
@@ -669,15 +672,15 @@ public final class UniqueIdUtils
     }   // timebasedUUIDFromDummyNode()
 
     /**
-     *  Creates a time-based (version type 1) UUID from the given node
-     *  name.<br>
-     *  <br>The provided node name will be hashed (using MD5), the bytes from
+     *  <p>{@summary Creates a time-based (version type 1) UUID from the given
+     *  node name.}</p>
+     *  <p>The provided node name will be hashed (using MD5), the bytes from
      *  the result will be converted into
      *  {@link BigInteger}. Then
      *  {@link #timebasedUUID(long)}
      *  is called with the result from
      *  {@link BigInteger#longValue()},
-     *  called on the value mentioned before.
+     *  called on the value mentioned before.</p>
      *
      *  @param  nodeName    The node name.
      *  @return The UUID.
@@ -696,7 +699,8 @@ public final class UniqueIdUtils
     }   // timebasedUUIDFromNodeName()
 
     /**
-     *  Converts a UUID to a String that can be used as an XML id.
+     *  <p>{@summary Converts a UUID to a String that can be used as an XML
+     *  id.}</p>
      *
      *  @param  input   The UUID.
      *  @return The XML safe id.
@@ -785,9 +789,9 @@ public final class UniqueIdUtils
     }   // uuidFromString()
 
     /**
-     *  Returns a number (more precise, an instance of
+     *  <p>{@summary Returns a number (more precise, an instance of
      *  {@link BigInteger})
-     *  that represents the given UUID.
+     *  that represents the given UUID.}</p>
      *
      *  @param  uuid    The UUID to convert.
      *  @return The number that represents the UUID.
@@ -810,7 +814,7 @@ public final class UniqueIdUtils
     }   //  uuidToNumber()
 
     /**
-     *  Creates a time-based (version type 7) UUID.
+     *  <p>{@summary Creates a time-based (version type 7) UUID.}</p>
      *
      *  @return The UUID.
      */

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -26,30 +26,31 @@ import static org.tquadrat.foundation.lang.Objects.nonNull;
 import java.io.Serial;
 import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
+import java.util.ServiceLoader;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link StringConverter}
  *  for
  *  {@link Charset}
- *  values.<br>
- *  <br>The method
+ *  values.}</p>
+ *  <p>The method
  *  {@link #fromString(CharSequence)}
  *  will use
  *  {@link Charset#forName(String)}
- *  to obtain an instance of {@code Charset} based on the given value.
+ *  to obtain an instance of {@code Charset} based on the given value.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CharsetStringConverter.java 1060 2023-09-24 19:21:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: CharsetStringConverter.java 1321 2026-12-06 16:47:36Z tquadrat $
  *  @since 0.0.6
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: CharsetStringConverter.java 1060 2023-09-24 19:21:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CharsetStringConverter.java 1321 2026-12-06 16:47:36Z tquadrat $" )
 @API( status = STABLE, since = "0.0.6" )
 public final class CharsetStringConverter implements StringConverter<Charset>
 {
@@ -57,9 +58,9 @@ public final class CharsetStringConverter implements StringConverter<Charset>
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The error message for an invalid
+     *  <p>{@summary The error message for an invalid
      *  {@code Charset}
-     *  name: {@value}.
+     *  name: {@value}.}</p>
      */
     public static final String MSG_IllegalCharsetName = "'%1$s' is not a known Charset";
 
@@ -67,7 +68,8 @@ public final class CharsetStringConverter implements StringConverter<Charset>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -75,7 +77,7 @@ public final class CharsetStringConverter implements StringConverter<Charset>
     private static final long serialVersionUID = 1L;
 
     /**
-     *  An instance of this class.
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final CharsetStringConverter INSTANCE = new CharsetStringConverter();
 
@@ -83,7 +85,7 @@ public final class CharsetStringConverter implements StringConverter<Charset>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code CharsetStringConverter}.
+     *  <p>{@summary {@constructor}}</p>
      */
     public CharsetStringConverter() {}
 
@@ -114,11 +116,11 @@ public final class CharsetStringConverter implements StringConverter<Charset>
     }   //  fromString()
 
     /**
-     *  This method is used by the
-     *  {@link java.util.ServiceLoader}
+     *  <p>{@summary This method is used by the
+     *  {@link ServiceLoader}
      *  to obtain the instance for this
-     *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  implementation.
+     *  {@link StringConverter}
+     *  implementation.}</p>
      *
      *  @return The instance for this {@code StringConverter} implementation.
      */

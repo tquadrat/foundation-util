@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.794376994Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.util 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.005106766Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -59,7 +59,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html#randomUUID()" class="member-name-link">randomUUID()</a> - Static method in class org.tquadrat.foundation.util.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/UniqueIdUtils.html" title="class in org.tquadrat.foundation.util">UniqueIdUtils</a></dt>
 <dd>
-<div class="block">Static factory to retrieve a type 4 (pseudo randomly generated) UUID.</div>
+<div class="block">Static factory to retrieve a type 4 (pseudo randomly
+generated) UUID.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/RangeFunctions.html" class="type-name-link" title="class in org.tquadrat.foundation.util">RangeFunctions</a> - Class in <a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/package-summary.html">org.tquadrat.foundation.util</a></dt>
 <dd>
@@ -234,6 +235,26 @@ that does not throw an exception in case it will be interrupted.</div>
 <div class="block">An implementation of
 <a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/SystemUtils.html#sleepUntil(java.time.Instant)"><code>SystemUtils.sleepUntil(Instant)</code></a>
 that does not throw an exception when interrupted.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html#requireInRangeArgument(T,java.lang.String,T,java.time.temporal.TemporalAmount)" class="member-name-link">requireInRangeArgument(T, String, T, TemporalAmount)</a> - Static method in class org.tquadrat.foundation.util.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html" title="class in org.tquadrat.foundation.util">DateTimeUtils</a></dt>
+<dd>
+<div class="block">Checks whether a given value is within the time range
+defined by the start time and the duration.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html#requireInRangeArgument(T,java.lang.String,T,T)" class="member-name-link">requireInRangeArgument(T, String, T, T)</a> - Static method in class org.tquadrat.foundation.util.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html" title="class in org.tquadrat.foundation.util">DateTimeUtils</a></dt>
+<dd>
+<div class="block">Checks whether a given value is within the time range
+defined by the start and the end time.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html#requireNotAfterArgument(T,java.lang.String,T)" class="member-name-link">requireNotAfterArgument(T, String, T)</a> - Static method in class org.tquadrat.foundation.util.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html" title="class in org.tquadrat.foundation.util">DateTimeUtils</a></dt>
+<dd>
+<div class="block">Checks whether a given value is not after the given
+limit.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html#requireNotBeforeArgument(T,java.lang.String,T)" class="member-name-link">requireNotBeforeArgument(T, String, T)</a> - Static method in class org.tquadrat.foundation.util.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/DateTimeUtils.html" title="class in org.tquadrat.foundation.util">DateTimeUtils</a></dt>
+<dd>
+<div class="block">Checks whether a given value is not before the given
+limit.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/internal/LazyListImpl.html#retainAll(java.util.Collection)" class="member-name-link">retainAll(Collection)</a> - Method in class org.tquadrat.foundation.util.internal.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/internal/LazyListImpl.html" title="class in org.tquadrat.foundation.util.internal">LazyListImpl</a></dt>
 <dt><a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/internal/LazySetImpl.html#retainAll(java.util.Collection)" class="member-name-link">retainAll(Collection)</a> - Method in class org.tquadrat.foundation.util.internal.<a href="../org.tquadrat.foundation.util/org/tquadrat/foundation/util/internal/LazySetImpl.html" title="class in org.tquadrat.foundation.util.internal">LazySetImpl</a></dt>

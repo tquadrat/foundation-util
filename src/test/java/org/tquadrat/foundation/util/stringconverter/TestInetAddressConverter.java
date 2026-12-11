@@ -17,14 +17,12 @@
 
 package org.tquadrat.foundation.util.stringconverter;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.net.InetAddress.getByName;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
 import java.net.InetAddress;
@@ -43,9 +41,9 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link org.tquadrat.foundation.util.stringconverter.InetAddressStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestInetAddressConverter.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestInetAddressConverter.java 1306 2026-11-26 22:47:55Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestInetAddressConverter.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestInetAddressConverter.java 1306 2026-11-26 22:47:55Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.stringconverter.TestInetAddressConverter" )
 public class TestInetAddressConverter extends TestBaseClass
 {
@@ -67,52 +65,12 @@ public class TestInetAddressConverter extends TestBaseClass
         assertNull( candidate.fromString( null ) );
         assertNull( candidate.toString( null ) );
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-        try
-        {
-            candidate.fromString( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( " " );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( "Fußpilz" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( EMPTY_STRING ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( " " ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "Fußpilz" ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "localhost" ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "www.ibm.com" ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "300.300.300.300" ) );
     }   //  testInetAddressConversion()
 
     /**
@@ -151,7 +109,8 @@ public class TestInetAddressConverter extends TestBaseClass
                 getByName( "192.168.26.99" ),
                 getByName( "fe80::11d0:aedb:6b1a:9fb7" ),
                 getByName( "localhost" ),
-                getByName( "1234:5678:90AB:CDEF:FEDC:BA09:8765:4321" )
+                getByName( "1234:5678:90AB:CDEF:FEDC:BA09:8765:4321" ),
+                getByName( "www.ibm.com" )
             );
 
         //---* Done *----------------------------------------------------------

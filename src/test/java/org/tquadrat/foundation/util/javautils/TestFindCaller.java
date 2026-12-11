@@ -40,7 +40,7 @@ import org.tquadrat.foundation.util.JavaUtils;
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
  */
-@ClassVersion( sourceVersion = "$Id: TestFindCaller.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestFindCaller.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.javautils.TestFindCaller" )
 public class TestFindCaller extends TestBaseClass
 {

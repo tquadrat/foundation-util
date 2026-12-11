@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2023 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -41,13 +41,13 @@ import org.tquadrat.foundation.util.internal.HashImpl;
  *  These hashes are often used as checksums to validate the integrity of files
  *  or messages.</p>
  *
- *  @version $Id: Hash.java 1258 2026-06-04 18:33:06Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Hash.java 1307 2026-11-27 09:50:49Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.1
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Hash.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Hash.java 1307 2026-11-27 09:50:49Z tquadrat $" )
 @API( status = STABLE, since = "0.1.1" )
 public sealed interface Hash extends Cloneable, Serializable
     permits HashImpl
@@ -56,21 +56,22 @@ public sealed interface Hash extends Cloneable, Serializable
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the hash as an array of bytes.
+     *  <p>{@summary Returns the hash as an array of bytes.}</p>
      *
      *  @return The hash value.
      */
     public byte [] bytes();
 
     /**
-     *  Creates and returns a copy of this object.
+     *  <p>{@summary Creates and returns a copy of this object.}</p>
      *
      *  @return The copy of this instance.
      */
     public Hash clone();
 
     /**
-     *  Creates the hash for the given byte array, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given byte array, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -82,7 +83,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given String, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given String, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -94,7 +96,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given String, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given String, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  encoding    The encoding for the String.
@@ -107,7 +110,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -120,7 +124,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -133,7 +138,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given byte array, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given byte array, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -145,7 +151,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given String, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given String, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -157,7 +164,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given String, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given String, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  encoding    The encoding for the String.
@@ -170,7 +178,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -183,7 +192,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates the hash for the given file, using the given algorithm.
+     *  <p>{@summary Creates the hash for the given file, using the given
+     *  algorithm.}</p>
      *
      *  @param  data    The input data.
      *  @param  algorithm   The algorithm
@@ -196,7 +206,8 @@ public sealed interface Hash extends Cloneable, Serializable
     }   //  create()
 
     /**
-     *  Creates an instance of {@code Hash} from the given byte array.
+     *  <p>{@summary Creates an instance of {@code Hash} from the given byte
+     *  array.}</p>
      *
      *  @param  hashValue   The hash value.
      *  @return A new instance of {@code Hash}.
@@ -204,7 +215,8 @@ public sealed interface Hash extends Cloneable, Serializable
     public static Hash from( final byte [] hashValue ) { return new HashImpl( hashValue ); }
 
     /**
-     *  Creates an instance of {@code Hash} from the given String.
+     *  <p>{@summary Creates an instance of {@code Hash} from the given
+     *  String.}</p>
      *
      *  @param  hashValue   The hash value.
      *  @return A new instance of {@code Hash}.
@@ -212,14 +224,15 @@ public sealed interface Hash extends Cloneable, Serializable
     public static Hash from( final CharSequence hashValue ) { return HashImpl.from( hashValue ); }
 
     /**
-     *  Returns this hash as a number.
+     *  <p>{@summary Returns this hash as a number.}</p>
      *
      *  @return The number.
      */
     public default BigInteger number() { return new BigInteger( bytes() ); }
 
     /**
-     *  Validates whether the given hash value matches with this hash instance.
+     *  <p>{@summary Validates whether the given hash value matches with this
+     *  hash instance.}</p>
      *
      *  @param  hashValue   The hash value to test.
      *  @return {@true} if the hash value matches with this hash instance,
@@ -228,7 +241,8 @@ public sealed interface Hash extends Cloneable, Serializable
     public default boolean validate( final byte [] hashValue ) { return Arrays.equals( bytes(), hashValue ); }
 
     /**
-     *  Validates whether the given hash value matches with this hash instance.
+     *  <p>{@summary Validates whether the given hash value matches with this
+     *  hash instance.}</p>
      *
      *  @param  hashValue   The hash value to test.
      *  @return {@true} if the hash value matches with this hash instance,
@@ -237,7 +251,8 @@ public sealed interface Hash extends Cloneable, Serializable
     public default boolean validate( final long hashValue ) { return number().longValue() == hashValue; }
 
     /**
-     *  Validates whether the given hash value matches with this hash instance.
+     *  <p>{@summary Validates whether the given hash value matches with this
+     *  hash instance.}</p>
      *
      *  @param  hashValue   The hash value to test.
      *  @return {@true} if the hash value matches with this hash instance,

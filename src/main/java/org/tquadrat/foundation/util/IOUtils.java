@@ -75,13 +75,13 @@ import org.tquadrat.foundation.lang.CommonConstants;
  *  methods.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $
+ *  @version $Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @UtilityClass
 public final class IOUtils
 {
@@ -98,13 +98,13 @@ public final class IOUtils
      *  logic.</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $
+     *  @version $Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $
      *  @since 0.0.5
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "PublicInnerClass" )
-    @ClassVersion( sourceVersion = "$Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $" )
     @API( status = STABLE, since = "0.1.0" )
     public static class NullAppendable implements Appendable
     {
@@ -112,7 +112,7 @@ public final class IOUtils
         ====** Constructors **=====================================================
             \*--------------*/
         /**
-         *  Creates a new instance of {@code NullAppendable}.
+         *  <p>{@summary {@constructor}}</p>
          */
         public NullAppendable() { super(); }
 
@@ -120,8 +120,8 @@ public final class IOUtils
         ====** Methods **==========================================================
             \*---------*/
         /**
-         *  Appends the specified character sequence to this Appendable. In fact,
-         *  it does nothing.
+         *  <p>{@summary Appends the specified character sequence to this
+         *  {@code Appendable}. In fact, it does nothing.}</p>
          *
          *  @param  csq {@inheritDoc}
          */
@@ -129,8 +129,8 @@ public final class IOUtils
         public final Appendable append( final CharSequence csq ) throws IOException { return this; }
 
         /**
-         *  Appends a subsequence of the specified character sequence to this
-         *  Appendable. In fact, it does nothing.
+         *  <p>{@summary Appends a subsequence of the specified character
+         *  sequence to this {@code Appendable}. In fact, it does nothing.}</p>
          *
          *  @param  csq {@inheritDoc}
          */
@@ -138,8 +138,8 @@ public final class IOUtils
         public final Appendable append( final CharSequence csq, final int start, final int end ) throws IOException { return this; }
 
         /**
-         *  Appends the specified character to this Appendable; in fact, it does
-         *  nothing.
+         *  <p>{@summary Appends the specified character to this
+         *  {@code Appendable}; in fact, it does nothing.}</p>
          *
          *  @param  c   {@inheritDoc}
          */
@@ -151,13 +151,13 @@ public final class IOUtils
     /**
      *  <p>{@summary The default file attributes.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $
      *  @since 0.0.6
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: IOUtils.java 1298 2026-11-18 23:33:19Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IOUtils.java 1313 2026-12-01 08:46:42Z tquadrat $" )
     @UtilityClass
     private static final class PosixPermissions
     {
@@ -165,7 +165,7 @@ public final class IOUtils
         ====** Static Initialisations **=======================================
             \*------------------------*/
         /**
-         *  The default attributes for a temporary file.
+         *  <p>{@summary The default attributes for a temporary file.}</p>
          *
          *  @since 0.0.6
          */
@@ -173,7 +173,7 @@ public final class IOUtils
         static final FileAttribute<Set<PosixFilePermission>> tempFilePermissions;
 
         /**
-         *  The default attributes for a temporary folder.
+         *  <p>{@summary The default attributes for a temporary folder.}</p>
          *
          *  @since 0.0.6
          */
@@ -190,7 +190,7 @@ public final class IOUtils
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  No instance allowed for this class!
+         *  <p>{@summary {@noInstance}}</p>
          */
         private PosixPermissions() { throw new PrivateConstructorForStaticClassCalledError( PosixPermissions.class ); }
     }
@@ -219,7 +219,7 @@ public final class IOUtils
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance allowed for this class.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private IOUtils() { throw new PrivateConstructorForStaticClassCalledError( IOUtils.class ); }
 
@@ -227,8 +227,8 @@ public final class IOUtils
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  <p>{@summary Unconditionally closes an object instance of a class that implements
-     *  the interface
+     *  <p>{@summary Unconditionally closes an object instance of a class that
+     *  implements the interface
      *  {@link AutoCloseable}.}</p>
      *  <p>Equivalent to
      *  {@link AutoCloseable#close()},
@@ -276,18 +276,6 @@ public final class IOUtils
      *  @throws java.nio.file.FileAlreadyExistsException    The {@code dir}
      *      exists but is not a directory <i>(optional specific exception)</i>.
      *  @throws IOException An I/O error occurred.
-     *  @throws SecurityException   In the case a security manager is
-     *      installed, the
-     *      {@link SecurityManager#checkWrite(String) checkWrite()}
-     *      method is invoked prior to attempting to create a directory and its
-     *      {@link SecurityManager#checkRead(String) checkRead()}
-     *      is invoked for each parent directory that is checked. If
-     *      {@code dir} is not an absolute path then its
-     *      {@link File#getAbsoluteFile()}
-     *      method may need to be invoked to get its absolute path. This may
-     *      invoke the security manager's
-     *      {@link SecurityManager#checkPropertyAccess(String) checkPropertyAccess()}
-     *      method to check access to the system property {@code user.dir}.
      *
      *  @see Files#createDirectories(Path, FileAttribute...)
      *  @see File#mkdirs()
@@ -305,9 +293,9 @@ public final class IOUtils
     }   //  createDirectories()
 
     /**
-     *  <p>{@summary Creates a new directory.} The check for the existence of the file and
-     *  the creation of the directory if it does not exist are a single
-     *  operation that is atomic with respect to all other filesystem
+     *  <p>{@summary Creates a new directory.} The check for the existence of
+     *  the file and the creation of the directory if it does not exist are a
+     *  single operation that is atomic with respect to all other filesystem
      *  activities that might affect the directory. The
      *  {@link #createDirectories(File, FileAttribute...) createDirectories()}
      *  method should be used where it is required to create all nonexistent
@@ -332,10 +320,6 @@ public final class IOUtils
      *      <i>(optional specific exception)</i>.
      *  @throws IOException An I/O error occurred or the parent directory does
      *      not exist.
-     *  @throws SecurityException   In the case a security manager is
-     *      installed, the
-     *      {@link SecurityManager#checkWrite(String) checkWrite()}
-     *      method is invoked to check write access to the new directory.
      *
      *  @since 0.0.6
      */
@@ -424,11 +408,6 @@ public final class IOUtils
      *      an attribute that cannot be set atomically when creating the
      *      directory.
      *  @throws IOException An I/O error occurs or {@code dir} does not exist.
-     *  @throws SecurityException   In the case a security manager is
-     *      installed, the
-     *      {@link SecurityManager#checkWrite(String) checkWrite()}
-     *      method is invoked to check write access when creating the
-     *      directory.
      *
      *  @see Files#createTempDirectory(Path,String,FileAttribute...)
      *
@@ -463,11 +442,6 @@ public final class IOUtils
      *      the directory.
      *  @throws IOException An I/O error occurred or the temporary-file
      *      directory does not exist.
-     *  @throws SecurityException   In the case a security manager is
-     *      installed, the
-     *      {@link SecurityManager#checkWrite(String) checkWrite()}
-     *      method is invoked to check write access when creating the
-     *      directory.
      *
      *  @see Files#createTempDirectory(String, FileAttribute...)
      *
@@ -639,8 +613,8 @@ public final class IOUtils
     }   //  determineCheckSum()
 
     /**
-     *  Calculates the check sum for the given file, using provided check sum
-     *  algorithm implementation.
+     *  <p>{@summary Calculates the check sum for the given file, using
+     *  provided check sum algorithm implementation.}</p>
      *
      *  @param  file    The file to process.
      *  @param  algorithm   The check sum algorithm to use for the check sum
@@ -658,8 +632,8 @@ public final class IOUtils
     }   //  determineCheckSum()
 
     /**
-     *  Calculates the check sum for the given file, using provided check sum
-     *  algorithm implementation.
+     *  <p>{@summary Calculates the check sum for the given file, using
+     *  provided check sum algorithm implementation.}</p>
      *
      *  @param  file    The file to process.
      *  @param  algorithm   The check sum algorithm to use for the check sum
@@ -679,8 +653,8 @@ public final class IOUtils
     }   //  determineCheckSum()
 
     /**
-     *  Calculates the check sum for the given file, using the provided
-     *  {@link MessageDigest}.
+     *  <p>{@summary Calculates the check sum for the given file, using the
+     *  provided {@link MessageDigest}.}</p>
      *
      *  @param  file    The file to process.
      *  @param  algorithm   The {@code MessageDigest} to use for the check sum
@@ -698,8 +672,8 @@ public final class IOUtils
     }   //  determineCheckSum()
 
     /**
-     *  Calculates the check sum for the given file, using the provided
-     *  {@link MessageDigest}.
+     *  <p>{@summary Calculates the check sum for the given file, using the
+     *  provided {@link MessageDigest}.}</p>
      *
      *  @param  file    The file to process.
      *  @param  algorithm   The {@code MessageDigest} to use for the check sum
@@ -717,11 +691,11 @@ public final class IOUtils
     }   //  determineCheckSum()
 
     /**
-     *  Returns an
+     *  <p>{@summary Returns an
      *  {@link Appendable}
      *  that just swallows any data that is written to it, like the
      *  {@code /dev/null} device of a Unix or Linux machine, or {@code NUL:}
-     *  on Windows.
+     *  on Windows.}</p>
      *
      *  @return A null appendable.
      *
@@ -731,11 +705,11 @@ public final class IOUtils
     public static final Appendable getNullAppendable() { return new NullAppendable(); }
 
     /**
-     *  Returns the
+     *  <p>{@summary Returns the
      *  {@link Path}
      *  object that represents the system's default temporary folder as
      *  specified in
-     *  {@value CommonConstants#PROPERTY_TEMPFOLDER}.
+     *  {@value CommonConstants#PROPERTY_TEMPFOLDER}.}</p>
      *
      *  @return The system temp folder.
      *
@@ -845,10 +819,10 @@ public final class IOUtils
      *      <p>The hyphen ({@code -}) may be used to specify a range so
      *      {@code [a-z]} specifies a range that matches from {@code "a"} to
      *      {@code "z"} (inclusive).</p>
-     *      <p>These forms can be mixed so [abce-g] matches {@code "a"}, {@code "b"},
-     *      {@code "c"}, {@code "e"}, {@code "f"} or {@code "g"}. If the
-     *      character after the {@code [} is a {@code !} then it is used for
-     *      negation so {@code [!a-c]} matches any character <i>except</i>
+     *      <p>These forms can be mixed so [abce-g] matches {@code "a"},
+     *      {@code "b"}, {@code "c"}, {@code "e"}, {@code "f"} or {@code "g"}.
+     *      If the character after the {@code [} is a {@code !} then it is used
+     *      for negation so {@code [!a-c]} matches any character <i>except</i>
      *      {@code "a"}, {@code "b"}, or {@code "c"}.</p>
      *      <p>Within a bracket expression the {@code *}, {@code ?} and
      *      {@code \} characters match themselves. The ({@code -}) character
@@ -881,7 +855,7 @@ public final class IOUtils
      *  details, such as whether the matching is case-sensitive, are
      *  implementation-dependent and therefore not specified.</p>
      *
-     *  @param  syntaxAndPattern    The syntax and pattern.
+     *  @param  syntaxAndPattern    The syntax and pattern; see above.
      *  @return A path matcher that may be used to match paths against the
      *      pattern.
      *  @throws PatternSyntaxException  The given pattern is invalid.

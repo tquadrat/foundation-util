@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='762.000'
-     height='561.000'>
+     height='627.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,7 +118,7 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='139.000'
+                  height='205.000'
                   width='712.000'
                   x='0.000'
                   y='0.000'/>
@@ -130,7 +130,7 @@
                     <rect x='0.000'
                           y='0.000'
                           width='712.000'
-                          height='139.000'
+                          height='205.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='17.000'
@@ -158,19 +158,37 @@
                           class='static'>+ getZoneIdAliasMap():java.util.Map&lt;java.lang.String,java.lang.String&gt;</text>
                     <text x='5.000'
                           y='91.000'
-                          class='static'>+ replaceByCachedZoneId(zoneId:java.time.ZoneId):java.time.ZoneId</text>
+                          class='static'>- obtainInstant(t:java.time.temporal.Temporal):java.time.Instant</text>
                     <text x='5.000'
                           y='102.000'
-                          class='static'>+ retrieveCachedZoneId(id:java.lang.String):java.time.ZoneId</text>
+                          class='static'>+ requireInRangeArgument(arg:T,name:java.lang.String,start:T,duration:java.time.temporal.TemporalAmount):T</text>
                     <text x='5.000'
                           y='113.000'
-                          class='static'>+ retrieveCachedZoneId(id:java.lang.String,aliases:java.util.Map&lt;java.lang.String,java.lang.String&gt;):java.time.ZoneId</text>
+                          class='static'>+ requireInRangeArgument(arg:T,name:java.lang.String,start:T,end:T):T</text>
                     <text x='5.000'
                           y='124.000'
-                          class='static'>+ retrieveCachedZoneId(temporal:java.time.temporal.TemporalAccessor):java.time.ZoneId</text>
+                          class='static'>+ requireNotAfterArgument(arg:T,name:java.lang.String,limit:T):T</text>
                     <text x='5.000'
                           y='135.000'
+                          class='static'>+ requireNotBeforeArgument(arg:T,name:java.lang.String,limit:T):T</text>
+                    <text x='5.000'
+                          y='146.000'
+                          class='static'>+ replaceByCachedZoneId(zoneId:java.time.ZoneId):java.time.ZoneId</text>
+                    <text x='5.000'
+                          y='157.000'
+                          class='static'>+ retrieveCachedZoneId(id:java.lang.String):java.time.ZoneId</text>
+                    <text x='5.000'
+                          y='168.000'
+                          class='static'>+ retrieveCachedZoneId(id:java.lang.String,aliases:java.util.Map&lt;java.lang.String,java.lang.String&gt;):java.time.ZoneId</text>
+                    <text x='5.000'
+                          y='179.000'
+                          class='static'>+ retrieveCachedZoneId(temporal:java.time.temporal.TemporalAccessor):java.time.ZoneId</text>
+                    <text x='5.000'
+                          y='190.000'
                           class='static'>+ retrieveCachedZoneId(prefix:java.lang.String,offset:java.time.ZoneOffset):java.time.ZoneId</text>
+                    <text x='5.000'
+                          y='201.000'
+                          class='static'>+ translatePeriodToDuration(period:java.time.Period):java.time.Duration</text>
                 </g>
             </g>
         </symbol>

@@ -60,10 +60,10 @@ import org.tquadrat.foundation.util.StringUtils.Padding;
  *  {@link StringUtils}
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPad.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: TestPad.java 1303 2026-11-24 01:38:28Z tquadrat $
  */
 @SuppressWarnings( "MisorderedAssertEqualsArguments" )
-@ClassVersion( sourceVersion = "$Id: TestPad.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPad.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.stringutils.TestPad" )
 public class TestPad extends TestBaseClass
 {
