@@ -8,8 +8,8 @@ Add this library to make the most often used features available to your project.
    <dependency>
       <groupId>org.tquadrat.library</groupId>
       <artifactId>org.tquadrat.foundation.util</artifactId>
-      <version>0.25.16</version>
+      <version>0.25.17</version>
    </dependency>
    ```
 ---  
-Last updated: 2026-12-17T10:24:57.004260539+01:00[Europe/Berlin]
+Last updated: 2026-12-20T14:44:18.806873802+01:00[Europe/Berlin]
