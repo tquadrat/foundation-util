@@ -120,23 +120,23 @@ public class TestDateTimeUtils extends TestBaseClass
         assertThrows( NullArgumentException.class, () -> requireNotAfterArgument( Instant.now(), "name", null ) );
         assertThrows( NullArgumentException.class, () -> requireNotBeforeArgument( Instant.now(), "name", null ) );
 
-        assertThrows( NullArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( null, "name", Instant.now(), Duration.ofHours( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> requireInRangeArgument( null, "name", Instant.now(), Duration.ofHours( 1 ) ) );
         assertThrows( NullArgumentException.class, () -> requireInRangeArgument( null, "name", Instant.now(), Instant.now() ) );
 
-        assertThrows( NullArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( Instant.now(), null, Instant.now(), Duration.ofHours( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), null, Instant.now(), Duration.ofHours( 1 ) ) );
         assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), null, Instant.now(), Instant.now() ) );
-        assertThrows( EmptyArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( Instant.now(), EMPTY_STRING, Instant.now(), Duration.ofHours( 1 ) ) );
+        assertThrows( EmptyArgumentException.class, () -> requireInRangeArgument( Instant.now(), EMPTY_STRING, Instant.now(), Duration.ofHours( 1 ) ) );
         assertThrows( EmptyArgumentException.class, () -> requireInRangeArgument( Instant.now(), EMPTY_STRING, Instant.now(), Instant.now() ) );
-        assertThrows( BlankArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( Instant.now(), " ", Instant.now(), Duration.ofHours( 1 ) ) );
+        assertThrows( BlankArgumentException.class, () -> requireInRangeArgument( Instant.now(), " ", Instant.now(), Duration.ofHours( 1 ) ) );
         assertThrows( BlankArgumentException.class, () -> requireInRangeArgument( Instant.now(), " ", Instant.now(), Instant.now() ) );
 
-        assertThrows( NullArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( Instant.now(), "name", null, Duration.ofHours( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), "name", null, Duration.ofHours( 1 ) ) );
         assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), "name", null, Instant.now() ) );
 
-        assertThrows( NullArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( Instant.now(), "name", Instant.now(), (TemporalAmount) null ) );
+        assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), "name", Instant.now(), (TemporalAmount) null ) );
         assertThrows( NullArgumentException.class, () -> requireInRangeArgument( Instant.now(), "name", Instant.now(), (Temporal) null ) );
 
-        final var arg = Instant.now();
+        final var arg = Instant.parse( "2026-12-23T12:00:00.0Z" );
         final var duration = Duration.ofHours( 1 );
         final var start = arg.minus( duration );
         final var end = arg.plus( duration );
@@ -153,10 +153,10 @@ public class TestDateTimeUtils extends TestBaseClass
         assertEquals( arg, result );
         assertThrows( IllegalArgumentException.class, () -> requireNotAfterArgument( arg, "arg", start ) );
 
-        result = DateTimeUtils.requireInRangeArgument( arg, "arg", start, duration );
+        result = requireInRangeArgument( arg, "arg", start, duration );
         assertNotNull( result );
         assertEquals( arg, result );
-        assertThrows( IllegalArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( arg, "arg", end, duration ) );
+        assertThrows( IllegalArgumentException.class, () -> requireInRangeArgument( arg, "arg", end, duration ) );
 
         result = requireInRangeArgument( arg, "arg", start, end );
         assertNotNull( result );
@@ -176,10 +176,10 @@ public class TestDateTimeUtils extends TestBaseClass
         assertEquals( LocalDateTime.ofInstant( arg, zoneId ), result );
         assertThrows( IllegalArgumentException.class, () -> requireNotAfterArgument( LocalDateTime.ofInstant( arg, zoneId ), "arg", LocalDateTime.ofInstant( start, zoneId ) ) );
 
-        result = DateTimeUtils.requireInRangeArgument( LocalDateTime.ofInstant( arg, zoneId ), "arg", LocalDateTime.ofInstant( start, zoneId ), duration );
+        result = requireInRangeArgument( LocalDateTime.ofInstant( arg, zoneId ), "arg", LocalDateTime.ofInstant( start, zoneId ), duration );
         assertNotNull( result );
         assertEquals( LocalDateTime.ofInstant( arg, zoneId ), result );
-        assertThrows( IllegalArgumentException.class, () -> DateTimeUtils.requireInRangeArgument( arg, "arg", LocalDateTime.ofInstant( end, zoneId ), duration ) );
+        assertThrows( IllegalArgumentException.class, () -> requireInRangeArgument( arg, "arg", LocalDateTime.ofInstant( end, zoneId ), duration ) );
 
         result = requireInRangeArgument( LocalDateTime.ofInstant( arg, zoneId ), "arg", LocalDateTime.ofInstant( start, zoneId ), LocalDateTime.ofInstant( end, zoneId ) );
         assertNotNull( result );
