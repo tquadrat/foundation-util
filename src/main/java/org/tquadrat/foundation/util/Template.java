@@ -102,14 +102,14 @@ import org.tquadrat.foundation.lang.StringConverter;
  *  @see #VARNAME_Now
  *  @see #VARNAME_pid
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Template.java 1298 2026-11-18 23:33:19Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Template.java 1357 2026-12-22 01:25:21Z tquadrat $
  *
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: Template.java 1298 2026-11-18 23:33:19Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Template.java 1357 2026-12-22 01:25:21Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public class Template implements Serializable
 {
@@ -117,8 +117,8 @@ public class Template implements Serializable
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The variable name for the IP address of the executing machine:
-     *  {@value}.
+     *  <p>{@summary The variable name for the IP address of the executing
+     *  machine: {@value}.}</p>
      *
      *  @since 0.1.0
      */
@@ -126,8 +126,8 @@ public class Template implements Serializable
     public static final String VARNAME_IPAddress = "org.tquadrat.ipaddress";
 
     /**
-     *  The variable name for the MAC address of the executing machine:
-     *  {@value}.
+     *  <p>{@summary The variable name for the MAC address of the executing
+     *  machine: {@value}.}</p>
      *
      *  @since 0.1.0
      */
@@ -135,7 +135,8 @@ public class Template implements Serializable
     public static final String VARNAME_MACAddress = "org.tquadrat.macaddress";
 
     /**
-     *  The variable name for the node id of the executing machine: {@value}.
+     *  <p>{@summary The variable name for the node id of the executing
+     *  machine: {@value}.}</p>
      *
      *  @since 0.1.0
      */
@@ -143,9 +144,10 @@ public class Template implements Serializable
     public static final String VARNAME_NodeId = "org.tquadrat.nodeid";
 
     /**
-     *  The variable name for the current date and time: {@value}.
+     *  <p>{@summary The variable name for the current date and time:
+     *  {@value}.}</p>
      *
-     * @see Instant#now()
+     *  @see Instant#now()
      *
      *  @since 0.1.0
      */
@@ -153,8 +155,8 @@ public class Template implements Serializable
     public static final String VARNAME_Now = "org.tquadrat.now";
 
     /**
-     *  The variable name for the id of the current process, executing this
-     *  program: {@value}.
+     *  <p>{@summary The variable name for the id of the current process,
+     *  executing this program: {@value}.}</p>
      *
      *  @since 0.1.0
      */
@@ -162,8 +164,8 @@ public class Template implements Serializable
     public static final String VARNAME_pid = "org.tquadrat.pid";
 
     /**
-     *  The regular expression to identify a variable in a char sequence:
-     *  {@value}.
+     *  <p>{@summary The regular expression to identify a variable in a char
+     *  sequence: {@value}.}</p>
      *
      *  @see #findVariables(CharSequence)
      *  @see #findVariables()
@@ -203,16 +205,16 @@ public class Template implements Serializable
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The template text.
+     *  <p>{@summary The template text.}</p>
      *
      *  @serial
      */
     private final String m_TemplateText;
 
     /**
-     *  The additional
+     *  <p>{@summary The additional
      *  {@link StringConverter}
-     *  implementations.
+     *  implementations.}</p>
      *
      *  @serial
      */
@@ -222,7 +224,8 @@ public class Template implements Serializable
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The pattern that is used to identify a variable in a char sequence.
+     *  <p>{@summary The pattern that is used to identify a variable in a char
+     *  sequence.}</p>
      *
      *  @see #replaceVariable(CharSequence, Map...)
      *  @see #replaceVariable(Map...)
@@ -233,7 +236,8 @@ public class Template implements Serializable
     private static final Pattern m_VariablePattern;
 
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -257,7 +261,7 @@ public class Template implements Serializable
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code Template}.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  templateText    The template text, containing variable in the
      *      form <code>${&lt;<i>name</i>&gt;}</code>.
@@ -345,7 +349,8 @@ public class Template implements Serializable
     }   //  createAdditionalSource()
 
     /**
-     *  Escapes backslash ('\') and dollar sign ('$') for regex replacements.
+     *  <p>{@summary Escapes backslash ('\') and dollar sign ('$') for regex
+     *  replacements.}</p>
      *
      *  @param  input   The source string.
      *  @return The string with the escaped characters.
@@ -474,19 +479,20 @@ public class Template implements Serializable
     }   //  formatResult()
 
     /**
-     *  Returns the template text after it has been processed by
-     *  {@link #adjustTemplate(String)}.
+     *  <p>{@summary Returns the template text after it has been processed by
+     *  {@link #adjustTemplate(String)}.}</p>
      *
      *  @return The adjusted template text.
      */
     protected final String getTemplateText() { return adjustTemplate( m_TemplateText ); }
 
     /**
-     *  Checks whether the adjusted template contains the variable of
-     *  the form <code>${<i>&lt;name&gt;</i>}</code> (matching the pattern
+     *  <p>{@summary Checks whether the adjusted template contains the variable
+     *  of the form <code>${<i>&lt;name&gt;</i>}</code> (matching the pattern
+     *  {@value #VARIABLE_PATTERN}
      *  given in
      *  {@link #VARIABLE_PATTERN})
-     *  with the given name.
+     *  with the given name.}</p>
      *
      *  @param  name    The name of the variable to look for.
      *  @return {@true} if the template contains the variable,
@@ -508,9 +514,10 @@ public class Template implements Serializable
     }   //  hasVariable()
 
     /**
-     *  Checks whether the given String contains at least one variable of the
-     *  form <code>${<i>&lt;name&gt;</i>}</code> (matching the pattern given in
-     *  {@link #VARIABLE_PATTERN}).
+     *  <p>{@summary Checks whether the given String contains at least one
+     *  variable of the form <code>${<i>&lt;name&gt;</i>}</code> (matching the
+     *  pattern given in
+     *  {@link #VARIABLE_PATTERN}).}</p>
      *
      *  @param  input   The String to test; can be {@null}.
      *  @return {@true} if the String contains at least one variable,
@@ -530,10 +537,10 @@ public class Template implements Serializable
     }   //  hasVariables()
 
     /**
-     *  Checks whether the adjusted template contains at least one variable of
-     *  the form <code>${<i>&lt;name&gt;</i>}</code> (matching the pattern
-     *  given in
-     *  {@link #VARIABLE_PATTERN}).
+     *  <p>{@summary Checks whether the adjusted template contains at least one
+     *  variable of the form <code>${<i>&lt;name&gt;</i>}</code> (matching the
+     *  pattern given in
+     *  {@link #VARIABLE_PATTERN}).}</p>
      *
      *  @return {@true} if the template contains at least one variable,
      *      {@false} otherwise.
@@ -543,7 +550,8 @@ public class Template implements Serializable
     public final boolean hasVariables() { return hasVariables( getTemplateText() ); }
 
     /**
-     *  Test whether the given String is a valid variable name.
+     *  <p>{@summary Test whether the given String is a valid variable
+     *  name.}</p>
      *
      *  @param  name    The bare variable name, without the surrounding
      *      &quot;${&hellip;}&quot;.
@@ -571,10 +579,10 @@ public class Template implements Serializable
     }   //  isValidVariableName()
 
     /**
-     *  Checks whether the given String is a variable in the form
+     *  <p>{@summary Checks whether the given String is a variable in the form
      *  <code>${<i>&lt;name&gt;</i>}</code>, according to the pattern provided
      *  in
-     *  {@link #VARIABLE_PATTERN}.
+     *  {@link #VARIABLE_PATTERN}.}</p>
      *
      *  @param  input   The String to test; can be {@null}.
      *  @return {@true} if the given String is not {@null}, not the

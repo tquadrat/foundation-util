@@ -12,4 +12,4 @@ Add this library to make the most often used features available to your project.
    </dependency>
    ```
 ---  
-Last updated: 2026-12-22T01:44:02.820677338+01:00[Europe/Berlin]
+Last updated: 2026-12-24T17:37:14.372522125+01:00[Europe/Berlin]

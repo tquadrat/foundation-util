@@ -56,8 +56,8 @@ import org.tquadrat.foundation.exception.UnsupportedEnumError;
 import org.tquadrat.foundation.lang.AutoLock;
 
 /**
- *  <p>{@summary This static class provides some utility methods that are helpful when
- *  working with unique ids.}</p>
+ *  <p>{@summary This static class provides some utility methods that are
+ *  helpful when working with unique ids.}</p>
  *  <p>All methods in this class are final, no instance of this class is
  *  allowed.</p>
  *  <p>First it extends the capabilities of the class
@@ -104,12 +104,12 @@ import org.tquadrat.foundation.lang.AutoLock;
  *  <p>The source code for this sample implementation in C was taken from
  *  <a href="http://www.ietf.org/rfc/rfc4122.txt">RFC&nbsp;4122</a>.</p>
  *  <ul>
- *  <li><a href="doc-files/uuid.h"><code>uuid.h</code></a></li>
- *  <li><a href="doc-files/uuid.c"><code>uuid.c</code></a></li>
- *  <li><a href="doc-files/sysdep.h"><code>sysdep.h</code></a></li>
- *  <li><a href="doc-files/sysdep.c"><code>sysdep.c</code></a></li>
- *  <li><a href="doc-files/utest.c"><code>utest.c</code></a></li>
- *  <li><a href="doc-files/copyrt.h"><code>copyrt.h</code></a></li>
+ *      <li><a href="doc-files/uuid.h"><code>uuid.h</code></a></li>
+ *      <li><a href="doc-files/uuid.c"><code>uuid.c</code></a></li>
+ *      <li><a href="doc-files/sysdep.h"><code>sysdep.h</code></a></li>
+ *      <li><a href="doc-files/sysdep.c"><code>sysdep.c</code></a></li>
+ *      <li><a href="doc-files/utest.c"><code>utest.c</code></a></li>
+ *      <li><a href="doc-files/copyrt.h"><code>copyrt.h</code></a></li>
  *  </ul>
  *  <p>The appendix C of RFC&nbsp;4122 also lists the name space IDs for some
  *  potentially interesting name spaces, as initialized C structures and in the
@@ -147,7 +147,7 @@ import org.tquadrat.foundation.lang.AutoLock;
  *   };</pre></div>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $
+ *  @version $Id: UniqueIdUtils.java 1357 2026-12-22 01:25:21Z tquadrat $
  *  @since 0.0.5
  *
  *  @see UUID#nameUUIDFromBytes(byte[])
@@ -157,7 +157,7 @@ import org.tquadrat.foundation.lang.AutoLock;
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: UniqueIdUtils.java 1307 2026-11-27 09:50:49Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UniqueIdUtils.java 1357 2026-12-22 01:25:21Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 @UtilityClass
 public final class UniqueIdUtils
@@ -248,44 +248,46 @@ public final class UniqueIdUtils
     private static final AutoLock m_ClockSeqGuard;
 
     /**
-     *  The dummy node id that is used to generate UUIDs, if required. This is
-     *  always a random value.
+     *  <p>{@summary The dummy node id that is used to generate UUIDs, if
+     *  required. This is always a random value.}</p>
      */
     @SuppressWarnings( "FieldNamingConvention" )
     private static final long m_DummyNodeId;
 
     /**
-     *  The UUIDs for the predefined name spaces, according to RFC 4122.
+     *  <p>{@summary The UUIDs for the predefined name spaces, according to RFC
+     *  4122.}</p>
      */
     @SuppressWarnings( "StaticCollection" )
     private static final Map<String,UUID> m_Namespaces;
 
     /**
-     *  The node id that is used to generate UUIDs. This is either the MAC
-     *  address of one of the NICs in the current system, or a random value.
+     *  <p>{@summary The node id that is used to generate UUIDs.} This is
+     *  either the MAC address of one of the NICs in the current system, or a
+     *  random value.</p>
      */
     @SuppressWarnings( "FieldNamingConvention" )
     private static final long m_NodeId;
 
     /**
-     *  This flag controls if
+     *  <p>{@summary This flag controls if
      *  {@link #m_NodeId}
-     *  is forced to be a random value.<br>
-     *  <br>It will be controlled by the system property
-     *  &quot;{@value #PROPERTY_USE_PSEUDO_NODE_ID}&quot;.<br>
-     *  <br>Using a pseudo node id would generate anonymous UUIDs.
+     *  is forced to be a random value.}</p>
+     *  <p>It will be controlled by the system property
+     *  &quot;{@value #PROPERTY_USE_PSEUDO_NODE_ID}&quot;.</p>
+     *  <p>Using a pseudo node id would generate anonymous UUIDs.</p>
      */
     @SuppressWarnings( "FieldNamingConvention" )
     private static final boolean m_UsePseudoNodeId;
 
     /**
-     *  The max UUID.
+     *  <p>{@summary The max UUID.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final UUID UUID_MAX;
 
     /**
-     *  The nil UUID.
+     *  <p>{@summary The nil UUID.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final UUID UUID_NIL;
